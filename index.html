@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusaka Kemenag: Portal Layanan Keagamaan &amp; Pendidikan Indonesia</title>
+  <link rel="icon" type="image/png" href="icon_pusaka.png">
+  <meta name="description" content="Portal layanan terpadu Kementerian Agama RI: Jadwal Sholat Kemenag &amp; KHGT, Kompas Kiblat Android &amp; iOS, ruang baca 6 agama, video pembelajaran, layanan publik, dan pengaturan aksesibilitas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens/design-tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get('theme');
+      var saved = localStorage.getItem('pusaka-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = qTheme === 'dark' || qTheme === 'light' ? qTheme : (saved || (prefersDark ? 'dark' : 'light'));
+      document.documentElement.setAttribute('data-theme', theme);
+
+      var qFont = params.get('font');
+      var fontScale = qFont === 'large' || qFont === 'standard' ? qFont : (localStorage.getItem('pusaka-font-scale') || 'standard');
+      document.documentElement.setAttribute('data-font-scale', fontScale);
+
+      var reducedMotion = params.get('capture') === '1' || localStorage.getItem('pusaka-reduced-motion') === 'true';
+      if (reducedMotion) {
+        document.documentElement.setAttribute('data-reduced-motion', 'true');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand-link" aria-label="Beranda Pusaka Kemenag">
+        <span class="brand-mark">
+          <img src="icon_pusaka.png" alt="Logo Pusaka Kemenag" class="brand-logo-img" width="20" height="32">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">PUSAKA</span>
+          <span class="brand-subtitle">Kementerian Agama RI</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <span id="nav-active-indicator" class="nav-indicator" aria-hidden="true"></span>
+        <a href="#beranda" class="nav-link" data-nav-section="beranda" aria-current="page">Beranda</a>
+        <a href="#jadwal-ibadah" class="nav-link" data-nav-section="jadwal-ibadah">Sholat &amp; Kiblat</a>
+        <a href="#keagamaan" class="nav-link" data-nav-section="keagamaan">Keagamaan</a>
+        <a href="#pendidikan" class="nav-link" data-nav-section="pendidikan">Pendidikan</a>
+        <a href="#layanan" class="nav-link" data-nav-section="layanan">Layanan</a>
+        <a href="#kalender-info" class="nav-link" data-nav-section="kalender-info">Kalender &amp; Berita</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="btn btn-secondary btn-icon" aria-pressed="false" aria-label="Ubah mode tampilan terang atau gelap">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="sr-only" id="theme-toggle-text">Mode Gelap</span>
+        </button>
+
+        <button type="button" id="open-settings-btn" class="btn btn-secondary btn-icon" aria-label="Buka Pengaturan Pusaka">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="auth-header-btn" class="btn btn-primary header-asn-btn">
+          Masuk
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-icon mobile-menu-trigger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section + Panoramic 6-House-of-Worship SVG Skyline -->
+    <section id="beranda" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-content">
+        <h1 id="hero-heading" class="hero-title">Satu Portal Layanan Keagamaan &amp; Pendidikan Indonesia</h1>
+        <p class="hero-subtitle">
+          Akses jadwal sholat resmi Kemenag maupun Muhammadiyah (KHGT), arah kiblat, ruang baca 6 agama, video pembelajaran, dan seluruh layanan publik langsung di dalam satu portal terpadu.
+        </p>
+
+        <div class="global-search-wrap" role="search" aria-label="Pencarian layanan, agama, dan materi pendidikan">
+          <div class="search-bar-box">
+            <svg class="search-bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <label for="global-search-input" class="sr-only">Cari layanan Pusaka, agama, atau video pendidikan</label>
+            <input
+              type="search"
+              id="global-search-input"
+              class="search-input"
+              placeholder="Cari layanan: sertifikat halal, nikah, estimasi haji, Hindu, EMIS…"
+              autocomplete="off"
+            >
+            <button type="button" id="global-search-clear" class="search-clear-btn" aria-label="Hapus pencarian" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="search-quick-tags" aria-label="Pencarian cepat">
+            <button type="button" class="quick-tag-btn" data-quick-query="Halal">Sertifikasi Halal</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="Haji">Porsi &amp; Manasik Haji</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="Nikah">Daftar Nikah SIMKAH</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="Beasiswa">Beasiswa BIB</button>
+            <button type="button" class="quick-tag-btn" data-quick-query="EMIS">Layanan EMIS</button>
+          </div>
+
+          <div id="global-search-results" class="search-results-panel" hidden aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Sharp Vector Skyline of 6 Indonesian Houses of Worship + 2 Doves -->
+      <div class="hero-skyline-wrap" aria-hidden="true">
+        <svg class="hero-skyline-svg" viewBox="0 0 1200 175" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+          <g fill="var(--skyline-back)">
+            <path d="M18 175 V125 H36 L26 112 H44 L31 99 H52 L37 86 H59 L64 70 L69 86 H91 L76 99 H97 L84 112 H102 L92 125 H110 V175 Z"/>
+            <path d="M366 175 V94 H373 V74 L378 60 L383 74 V94 H390 V175 Z"/>
+            <path d="M585 175 V124 C585 104 615 104 615 124 V175 Z"/>
+            <rect x="598" y="96" width="4" height="14"/>
+            <path d="M1110 175 V116 L1140 62 L1170 116 V175 Z"/>
+            <rect x="1138" y="45" width="4" height="20"/>
+            <rect x="1132" y="51" width="16" height="4"/>
+          </g>
+          <g fill="var(--skyline-front)">
+            <path d="M112 175 V132 H126 L116 120 H140 L125 106 H151 L133 91 H161 L142 75 H168 L153 59 H176 L181 36 L186 59 H209 L194 75 H220 L201 91 H229 L211 106 H237 L222 120 H246 L236 132 H250 V175 Z"/>
+            <path d="M254 175 V128 H266 C254 125 247 117 244 109 C257 114 271 113 282 104 H272 C264 100 258 94 256 87 C269 92 284 90 296 79 C304 71 312 61 316 49 L320 38 L324 49 C328 61 336 71 344 79 C356 90 371 92 384 87 C382 94 376 100 368 104 H358 C369 113 383 114 396 109 C393 117 386 125 374 128 H386 V175 Z"/>
+            <circle cx="320" cy="34" r="5"/>
+            <path d="M402 175 V110 C402 74 446 50 492 36 C538 50 582 74 582 110 V175 Z"/>
+            <rect x="490" y="16" width="4" height="22"/>
+            <circle cx="492" cy="14" r="4"/>
+            <path d="M392 175 V82 H404 V62 L409 44 L414 62 V82 H424 V175 Z"/>
+            <path d="M622 175 V146 H638 V130 H652 C652 103 674 84 702 84 C730 84 752 103 752 130 H766 V146 H782 V175 Z"/>
+            <rect x="687" y="68" width="30" height="18" rx="2"/>
+            <path d="M694 68 L698 30 H706 L710 68 Z"/>
+            <path d="M792 175 V118 L822 118 V76 L844 38 L866 76 V118 H896 V175 Z"/>
+            <rect x="842" y="18" width="4" height="24"/>
+            <rect x="835" y="25" width="18" height="4"/>
+            <path d="M894 175 V130 L968 88 L1042 130 V175 Z"/>
+            <path d="M956 100 V68 L968 48 L980 68 V100 Z"/>
+            <rect x="966" y="30" width="4" height="22"/>
+            <rect x="959" y="37" width="18" height="4"/>
+            <path d="M1046 175 V106 L1072 52 L1098 106 V175 Z"/>
+            <rect x="1070" y="34" width="4" height="22"/>
+            <rect x="1063" y="40" width="18" height="4"/>
+          </g>
+          <g fill="var(--skyline-dove)">
+            <path d="M565 32 C572 24 581 23 589 27 C585 31 580 34 574 35 C580 37 586 40 590 44 C581 42 573 39 565 34 C560 36 555 36 551 34 C556 32 561 31 565 32 Z"/>
+            <path d="M604 19 C609 13 616 12 622 15 C619 18 615 20 610 21 C615 23 619 25 622 28 C615 27 609 24 604 20 C600 22 596 22 593 20 C597 18 601 18 604 19 Z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Dynamic Home Presence Card (Visible when logged in as Pegawai ASN) -->
+    <section id="asn-presence-banner" class="asn-presence-section" hidden aria-label="Kartu presensi pegawai ASN">
+      <div class="container">
+        <div class="asn-presence-card">
+          <div class="asn-presence-info">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);">
+              <span class="badge badge-warm">Pegawai ASN Aktif</span>
+              <strong id="asn-banner-name" style="font-family: var(--font-heading); color: var(--text-primary);">-</strong>
+            </div>
+            <p id="asn-banner-status" style="font-size: var(--text-xs); color: var(--text-muted);">
+              Belum ada catatan presensi hari ini.
+            </p>
+          </div>
+          <div class="asn-presence-actions">
+            <button type="button" id="asn-quick-checkin-btn" class="btn btn-primary">Catat Presensi Masuk</button>
+            <button type="button" id="asn-open-workspace-btn" class="btn btn-secondary">Riwayat &amp; Layanan ASN</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Jadwal Sholat (Kemenag & KHGT) + Kompas Kiblat -->
+    <section id="jadwal-ibadah" class="section" aria-labelledby="jadwal-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Utilitas Ibadah Harian</span>
+          <h2 id="jadwal-heading" class="section-title">Jadwal Sholat &amp; Arah Kiblat</h2>
+          <p class="section-lead">
+            Pilih standar perhitungan waktu sholat <strong>Kemenag RI</strong> atau <strong>Muhammadiyah (KHGT)</strong>, deteksi lokasi Anda secara otomatis, dan arahkan perangkat untuk menemukan kiblat.
+          </p>
+        </div>
+
+        <div class="utility-grid">
+          <!-- Prayer Times Card -->
+          <article class="card" aria-labelledby="prayer-card-title">
+            <div class="utility-card-head">
+              <div>
+                <h3 id="prayer-card-title" style="font-size: var(--text-xl);">Jadwal Waktu Sholat</h3>
+                <p id="active-location-label" style="font-size: var(--text-sm); color: var(--text-muted);">
+                  DKI Jakarta (WIB)
+                </p>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Pilih metode jadwal sholat">
+                <button type="button" class="segmented-btn" data-method="kemenag" aria-pressed="true">
+                  Kemenag RI
+                </button>
+                <button type="button" class="segmented-btn" data-method="khgt" aria-pressed="false">
+                  Muhammadiyah (KHGT)
+                </button>
+              </div>
+            </div>
+
+            <div class="location-toolbar">
+              <button type="button" id="detect-location-btn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                  <circle cx="12" cy="12" r="8"/>
+                </svg>
+                Deteksi Lokasi Saya
+              </button>
+
+              <label for="city-select" class="sr-only">Pilih kota di Indonesia</label>
+              <select id="city-select" class="city-select" aria-label="Pilih kota di Indonesia"></select>
+            </div>
+
+            <div class="prayer-meta-bar">
+              <div class="prayer-dates">
+                <span id="gregorian-date" class="prayer-date-main">-</span>
+                <span id="hijri-date" class="prayer-date-hijri">-</span>
+              </div>
+              <div class="next-prayer-pill tabular-nums" aria-live="polite">
+                <span>Berikutnya: <strong id="next-prayer-name">-</strong></span>
+                <span id="next-prayer-countdown">--:--:--</span>
+              </div>
+            </div>
+
+            <div id="prayer-times-grid" class="prayer-times-grid" role="list" aria-label="Daftar waktu sholat hari ini"></div>
+
+            <div id="prayer-reminder-bar" class="prayer-reminder-bar" hidden aria-live="polite"></div>
+            <p id="prayer-method-note" class="prayer-method-note"></p>
+            <div id="location-status-banner" class="status-banner" hidden aria-live="polite"></div>
+          </article>
+
+          <!-- Qibla Compass Card -->
+          <article class="card qibla-card" aria-labelledby="qibla-card-title">
+            <div>
+              <h3 id="qibla-card-title" style="font-size: var(--text-xl);">Kompas Arah Kiblat</h3>
+              <p style="font-size: var(--text-sm); color: var(--text-muted);">
+                Mendukung kompas magnetik Android (absolute) dan iOS dengan rotasi halus lintas sudut Utara.
+              </p>
+            </div>
+
+            <div class="qibla-dial-wrap">
+              <div class="compass-svg-box">
+                <svg class="compass-svg" viewBox="0 0 220 220" role="img" aria-label="Dial kompas arah kiblat">
+                  <circle cx="110" cy="110" r="102" fill="var(--surface-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <circle cx="110" cy="110" r="82" fill="var(--surface-card)" stroke="var(--border-subtle)" stroke-width="1"/>
+
+                  <g id="compass-ring-rotator" class="compass-ring-rotator">
+                    <text x="110" y="25" text-anchor="middle" font-family="var(--font-heading)" font-size="13" font-weight="700" fill="var(--status-danger-text)">U</text>
+                    <text x="198" y="115" text-anchor="middle" font-family="var(--font-heading)" font-size="12" font-weight="600" fill="var(--text-muted)">T</text>
+                    <text x="110" y="203" text-anchor="middle" font-family="var(--font-heading)" font-size="12" font-weight="600" fill="var(--text-muted)">S</text>
+                    <text x="22" y="115" text-anchor="middle" font-family="var(--font-heading)" font-size="12" font-weight="600" fill="var(--text-muted)">B</text>
+                    <line x1="110" y1="30" x2="110" y2="38" stroke="var(--status-danger-text)" stroke-width="2"/>
+                    <line x1="190" y1="110" x2="182" y2="110" stroke="var(--border-strong)" stroke-width="1.5"/>
+                    <line x1="110" y1="190" x2="110" y2="182" stroke="var(--border-strong)" stroke-width="1.5"/>
+                    <line x1="30" y1="110" x2="38" y2="110" stroke="var(--border-strong)" stroke-width="1.5"/>
+                  </g>
+
+                  <g id="qibla-needle-rotator" class="qibla-needle-rotator">
+                    <polygon points="110,38 119,110 110,101 101,110" fill="var(--brand-primary)"/>
+                    <polygon points="110,174 117,110 110,119 103,110" fill="var(--border-strong)"/>
+                    <rect x="104" y="24" width="12" height="12" rx="2" fill="var(--text-primary)"/>
+                    <line x1="104" y1="28" x2="116" y2="28" stroke="var(--accent-warm-text)" stroke-width="2"/>
+                  </g>
+
+                  <circle cx="110" cy="110" r="7" fill="var(--surface-card)" stroke="var(--brand-primary)" stroke-width="3"/>
+                </svg>
+              </div>
+
+              <div class="qibla-stats">
+                <div class="qibla-stat-box">
+                  <div class="qibla-stat-label">Sudut Kiblat</div>
+                  <div id="qibla-bearing-val" class="qibla-stat-value tabular-nums">295.1°</div>
+                </div>
+                <div class="qibla-stat-box">
+                  <div class="qibla-stat-label">Jarak ke Ka’bah</div>
+                  <div id="qibla-distance-val" class="qibla-stat-value tabular-nums">7.916 km</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="qibla-guidance-box" class="qibla-guidance" aria-live="polite">
+              Sudut kiblat 295° Barat Laut dari Utara sejati.
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+              <button type="button" id="compass-toggle-btn" class="btn btn-primary" style="flex: 1 1 180px;">
+                Aktifkan Kompas Perangkat
+              </button>
+              <button type="button" id="compass-sim-toggle-btn" class="btn btn-secondary" aria-expanded="false">
+                Simulasi Desktop
+              </button>
+            </div>
+
+            <div id="qibla-sim-box" class="qibla-sim-box" hidden>
+              <div class="qibla-sim-label">
+                <label for="qibla-heading-slider">Simulasi Arah Hadap Perangkat</label>
+                <span id="qibla-sim-heading-val" class="tabular-nums">0°</span>
+              </div>
+              <input type="range" id="qibla-heading-slider" class="qibla-slider" min="0" max="359" value="0">
+            </div>
+
+            <p id="compass-status-text" style="font-size: var(--text-xs); color: var(--text-muted);" aria-live="polite">
+              Ketuk “Aktifkan Kompas Perangkat” di ponsel untuk menyelaraskan arah hadap secara langsung.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Keagamaan (6 Agama), terpisah dari Pendidikan dan Layanan -->
+    <section id="keagamaan" class="section section-alt" aria-labelledby="keagamaan-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Ruang Informasi &amp; Bacaan Lintas Iman</span>
+          <h2 id="keagamaan-heading" class="section-title">Keagamaan 6 Agama di Indonesia</h2>
+          <p class="section-lead">
+            Dipisahkan secara jelas agar umat beragama langsung melihat isi fitur dan membuka pembaca kitab suci, kumpulan doa harian, direktori rumah ibadah, serta layanan terkait langsung di portal ini.
+          </p>
+        </div>
+
+        <div id="religions-grid" class="religions-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pendidikan (YouTube Tersemat, Ringkasan, Lembaga/EMIS/Perpustakaan) -->
+    <section id="pendidikan" class="section" aria-labelledby="pendidikan-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Edukasi &amp; Data Pendidikan Keagamaan</span>
+          <h2 id="pendidikan-heading" class="section-title">Pendidikan &amp; Video Pembelajaran</h2>
+          <p class="section-lead">
+            Tonton video pembelajaran resmi lintas 6 agama langsung di halaman ini lengkap dengan ringkasan isi dan poin penting, serta buka direktori lembaga pendidikan dengan logo &amp; Google Maps, EMIS, dan perpustakaan digital.
+          </p>
+        </div>
+
+        <div id="video-faith-filters" class="video-faith-filters" role="group" aria-label="Filter video pembelajaran berdasarkan agama"></div>
+
+        <div class="edu-featured-grid">
+          <article class="card video-stage-card" aria-labelledby="active-video-title">
+            <div class="video-aspect-box">
+              <iframe
+                id="edu-video-iframe"
+                src="https://www.youtube.com/embed/iAM4K1Ch4-s?rel=0"
+                title="MANASIK HAJI ONLINE KEMENAG || : Pengantar"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-stage-footer">
+              <div>
+                <span id="active-video-category" class="badge">Ibadah &amp; Manasik</span>
+                <h3 id="active-video-title" style="font-size: var(--text-lg); margin-top: var(--space-1);">
+                  MANASIK HAJI ONLINE KEMENAG || : Pengantar
+                </h3>
+              </div>
+              <a id="active-video-external" href="https://www.youtube.com/watch?v=iAM4K1Ch4-s" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Tonton di YouTube
+              </a>
+            </div>
+          </article>
+
+          <article class="card video-summary-card" aria-labelledby="video-summary-heading">
+            <div>
+              <span class="section-eyebrow">Ringkasan Materi Video</span>
+              <h3 id="video-summary-heading" style="font-size: var(--text-xl); margin-top: var(--space-1); margin-bottom: var(--space-3);">
+                Apa yang Dibahas?
+              </h3>
+              <p id="active-video-summary" style="font-size: var(--text-sm); color: var(--text-body); margin-bottom: var(--space-4);"></p>
+
+              <h4 style="font-size: var(--text-sm); margin-bottom: var(--space-2);">Poin Penting Pembelajaran:</h4>
+              <ul id="active-video-takeaways" class="video-takeaways"></ul>
+            </div>
+
+            <div style="padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); font-size: var(--text-xs); color: var(--text-muted);">
+              Sumber resmi: Kanal YouTube <strong id="active-video-channel">Kemenag RI</strong>
+            </div>
+          </article>
+        </div>
+
+        <div id="video-playlist-grid" class="video-playlist-grid" role="group" aria-label="Pilih video pembelajaran Kemenag RI"></div>
+        <div id="video-playlist-toggle-wrap" class="video-playlist-toggle-wrap"></div>
+
+        <div id="edu-pillars-grid" class="edu-pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Layanan Pusaka (Seluruh Fitur Berjalan di Dalam Aplikasi) -->
+    <section id="layanan" class="section section-alt" aria-labelledby="layanan-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Layanan Publik &amp; Kedinasan</span>
+          <h2 id="layanan-heading" class="section-title">Layanan Pusaka Sesuai Kebutuhan Anda</h2>
+          <p class="section-lead">
+            Dikelompokkan berdasarkan kebutuhan nyata masyarakat masa kini, mulai dari cek estimasi haji, cek &amp; daftar halal UMKM (SEHATI), nikah online SIMKAH, beasiswa, pengaduan masyarakat, hingga portal khusus ASN.
+          </p>
+        </div>
+
+        <div class="services-controls">
+          <div id="service-tablist" class="tablist-scroll" role="tablist" aria-label="Kategori layanan Pusaka"></div>
+
+          <div class="services-filter-row">
+            <label for="service-filter-input" class="sr-only">Saring daftar layanan berdasarkan kata kunci</label>
+            <input
+              type="search"
+              id="service-filter-input"
+              class="service-filter-input"
+              placeholder="Saring layanan dalam kategori ini (mis. halal, porsi, nikah, ASN)…"
+            >
+            <span id="services-count-label" style="font-size: var(--text-sm); color: var(--text-muted); font-weight: 600;"></span>
+          </div>
+        </div>
+
+        <div id="services-grid" class="services-grid" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Kalender Konvensional 2026 & Kabar Layanan -->
+    <section id="kalender-info" class="section" aria-labelledby="kalender-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Agenda Nasional &amp; Lintas Iman</span>
+          <h2 id="kalender-heading" class="section-title">Kalender Hari Besar &amp; Kabar Layanan</h2>
+          <p class="section-lead">
+            Saring untuk melihat agenda hari besar keagamaan saja, hari besar umum (seperti Hari Kemerdekaan dan Sumpah Pemuda), atau keduanya. Klik salah satu agenda di samping untuk menyorot kotak tanggalnya di kalender.
+          </p>
+        </div>
+
+        <article class="card calendar-card-shell" aria-label="Kalender interaktif hari besar dan tanggal merah multi-tahun">
+          <div class="calendar-toolbar-top">
+            <div class="segmented-control" role="group" aria-label="Filter jenis agenda kalender">
+              <button type="button" class="segmented-btn" data-cal-scope="all" aria-pressed="true">Keduanya</button>
+              <button type="button" class="segmented-btn" data-cal-scope="keagamaan" aria-pressed="false">Keagamaan Saja</button>
+              <button type="button" class="segmented-btn" data-cal-scope="umum" aria-pressed="false">Hari Besar Umum</button>
+            </div>
+
+            <div id="calendar-filter-row" class="calendar-filter-row" style="margin-bottom: 0;" role="group" aria-label="Saring agenda keagamaan per agama"></div>
+          </div>
+
+          <div class="calendar-layout">
+            <div>
+              <div class="calendar-header-bar">
+                <div class="calendar-nav-group">
+                  <button type="button" id="cal-prev-btn" class="btn btn-secondary btn-icon" aria-label="Bulan sebelumnya">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                  </button>
+                  <label for="calendar-month-select" class="sr-only">Pilih bulan</label>
+                  <select id="calendar-month-select" class="form-input calendar-select-month"></select>
+                  <label for="calendar-year-select" class="sr-only">Pilih tahun</label>
+                  <select id="calendar-year-select" class="form-input calendar-select-year"></select>
+                  <button type="button" id="cal-next-btn" class="btn btn-secondary btn-icon" aria-label="Bulan berikutnya">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" id="cal-today-btn" class="btn btn-secondary">Ke Desember 2026</button>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="calendar-days-grid" class="calendar-days-grid" role="grid" aria-label="Kotak tanggal kalender"></div>
+
+              <div class="calendar-legend">
+                <span class="legend-item"><span class="cal-dot-red"></span> Tanggal Merah (Libur Nasional / Cuti Bersama / Minggu)</span>
+                <span class="legend-item"><span class="cal-dot-religious"></span> Hari Besar Keagamaan</span>
+                <span class="legend-item"><span class="cal-dot-general"></span> Hari Besar Umum / Nasional</span>
+              </div>
+              <p id="calendar-year-note" style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-2);"></p>
+            </div>
+
+            <aside class="calendar-side-panel" aria-label="Detail dan daftar hari besar">
+              <div id="calendar-event-detail" class="holiday-detail-card" aria-live="polite"></div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                  <h3 id="calendar-list-heading" style="font-size: var(--text-base);">Daftar Hari Besar (2026)</h3>
+                  <span id="calendar-count-label" style="font-size: var(--text-xs); color: var(--text-muted); font-weight: 600;"></span>
+                </div>
+                <ul id="calendar-holiday-list" class="holiday-side-list"></ul>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <div aria-labelledby="updates-heading">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-2); margin-bottom: var(--space-4);">
+            <div>
+              <span class="section-eyebrow">Berita &amp; Informasi Terbaru</span>
+              <h3 id="updates-heading" style="font-size: var(--text-2xl); margin-top: var(--space-1);">
+                Kabar &amp; Pembaruan Layanan Pusaka
+              </h3>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--text-muted);">Klik kartu kabar untuk membaca artikel lengkap</span>
+          </div>
+          <ul id="updates-list" class="news-grid-3"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design System CTA Band -->
+    <section class="section section-alt" aria-labelledby="ds-cta-heading">
+      <div class="container">
+        <div class="ds-cta-band">
+          <div style="display: grid; gap: var(--space-1); max-width: 64ch;">
+            <span class="section-eyebrow">Dokumentasi UI/UX &amp; Token Warna Teal Pusaka</span>
+            <h2 id="ds-cta-heading" style="font-size: var(--text-2xl);">Jelajahi Halaman Design System Pusaka</h2>
+            <p style="font-size: var(--text-sm); color: var(--text-body);">
+              Lihat palet warna teal logo Pusaka teruji WCAG 2.1, tipografi ramah lansia, spesifikasi tombol &amp; filter, serta siluet lengkap 6 rumah ibadah.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+            <a href="design-system.html" id="open-design-system-cta" class="btn btn-primary">
+              Buka Halaman Design System
+            </a>
+            <a href="style-guide/" id="open-style-guide-cta" class="btn btn-secondary">
+              Buka Style Guide (/style-guide)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Pusaka Kementerian Agama RI</h2>
+          <p style="font-size: var(--text-sm); color: var(--text-body); max-width: 48ch;">
+            Prototipe pembaruan UI/UX dan Design System layanan publik Kementerian Agama yang menghadirkan seluruh fitur keagamaan, pendidikan, layanan, pengaturan, dan simulasi akun dalam satu tempat.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size: var(--text-base);">Navigasi Cepat</h3>
+          <ul class="footer-links">
+            <li><a href="#jadwal-ibadah">Jadwal Sholat &amp; Kompas Kiblat</a></li>
+            <li><a href="#keagamaan">Keagamaan 6 Agama</a></li>
+            <li><a href="#pendidikan">Video Pembelajaran &amp; EMIS</a></li>
+            <li><a href="#layanan">Layanan Publik &amp; ASN</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size: var(--text-base);">Pengaturan &amp; Bantuan</h3>
+          <ul class="footer-links">
+            <li><button type="button" id="footer-settings-btn" class="btn btn-ghost" style="min-height: 36px; padding: 0; justify-content: flex-start;">Pengaturan &amp; Mode Lansia</button></li>
+            <li><button type="button" id="footer-login-btn" class="btn btn-ghost" style="min-height: 36px; padding: 0; justify-content: flex-start;">Masuk / Akun Simulasi</button></li>
+            <li><a href="design-system.html">Pratinjau Design System</a></li>
+            <li><a href="style-guide/">Style Guide (/style-guide · Figma Ready)</a></li>
+            <li><button type="button" id="footer-live-agent-btn" class="btn btn-ghost" style="min-height: 36px; padding: 0; justify-content: flex-start;">Live Agent Pusaka (Chat Langsung)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Kementerian Agama Republik Indonesia · Prototipe Redesign UI/UX Pusaka</span>
+        <span>Standar Aksesibilitas WCAG 2.1 AA/AAA · Light &amp; Dark Mode</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Mobile Bottom Navigation Bar (<768px) -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi cepat mobile">
+    <a href="#beranda" class="bottom-nav-item is-active" data-nav-section="beranda">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#jadwal-ibadah" class="bottom-nav-item" data-nav-section="jadwal-ibadah">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>Sholat</span>
+    </a>
+    <a href="#keagamaan" class="bottom-nav-item" data-nav-section="keagamaan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>Agama</span>
+    </a>
+    <a href="#pendidikan" class="bottom-nav-item" data-nav-section="pendidikan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="23 7 16 12 23 17 23 7"/>
+        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+      </svg>
+      <span>Edukasi</span>
+    </a>
+    <a href="#layanan" class="bottom-nav-item" data-nav-section="layanan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span>Layanan</span>
+    </a>
+  </nav>
+
+  <!-- Accessible Detail & Workspace Modal -->
+  <div id="detail-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="detail-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div style="min-width: 0;">
+          <span id="modal-eyebrow" class="badge"></span>
+          <h2 id="modal-title" style="font-size: var(--text-2xl); margin-top: var(--space-1);"></h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn btn-close-red" aria-label="Tutup jendela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Accessible Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="drawer-backdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="modal-header">
+        <h2 id="drawer-title" style="font-size: var(--text-lg);">Menu Pusaka</h2>
+        <button type="button" id="drawer-close-btn" class="btn btn-close-red" aria-label="Tutup menu navigasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <nav class="drawer-nav" aria-label="Menu navigasi seluler">
+          <a href="#beranda" class="nav-link drawer-link">Beranda &amp; Pencarian</a>
+          <a href="#jadwal-ibadah" class="nav-link drawer-link">Jadwal Sholat &amp; Kiblat</a>
+          <a href="#keagamaan" class="nav-link drawer-link">Keagamaan 6 Agama</a>
+          <a href="#pendidikan" class="nav-link drawer-link">Pendidikan &amp; EMIS</a>
+          <a href="#layanan" class="nav-link drawer-link">Layanan Pusaka</a>
+          <a href="#kalender-info" class="nav-link drawer-link">Kalender &amp; Berita</a>
+          <a href="design-system.html" class="nav-link drawer-link">Design System</a>
+        </nav>
+        <div style="margin-top: auto; display: grid; gap: var(--space-2);">
+          <button type="button" id="drawer-live-agent-btn" class="btn btn-secondary">Live Agent Pusaka (Chat)</button>
+          <button type="button" id="drawer-settings-btn" class="btn btn-secondary">Pengaturan &amp; Mode Lansia</button>
+          <button type="button" id="drawer-auth-btn" class="btn btn-primary">Masuk / Akun Simulasi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Highlighted Floating Live Agent Button & In-App Chat Widget -->
+  <button
+    type="button"
+    id="live-agent-fab"
+    class="live-agent-fab"
+    aria-label="Buka Chat Live Agent Pusaka"
+    aria-expanded="false"
+    aria-controls="live-agent-panel"
+  >
+    <span class="live-agent-fab-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        <path d="M8 10h8"/>
+        <path d="M8 14h5"/>
+      </svg>
+      <span class="live-agent-dot"></span>
+    </span>
+    <span class="live-agent-fab-text">
+      <span class="live-agent-fab-title">Live Agent</span>
+      <span class="live-agent-fab-sub">Chat Online</span>
+    </span>
+  </button>
+
+  <section
+    id="live-agent-panel"
+    class="live-agent-panel"
+    hidden
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="live-agent-title"
+  >
+    <header class="live-agent-header">
+      <div class="live-agent-identity">
+        <span class="live-agent-fab-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M8 10h8"/>
+            <path d="M8 14h5"/>
+          </svg>
+          <span class="live-agent-dot"></span>
+        </span>
+        <div style="min-width: 0;">
+          <h2 id="live-agent-title" class="live-agent-title">Live Agent Pusaka</h2>
+          <p class="live-agent-sub">Petugas Layanan Kemenag · Online di Web</p>
+        </div>
+      </div>
+      <div class="live-agent-header-actions">
+        <button
+          type="button"
+          id="live-agent-reset-btn"
+          class="btn btn-secondary btn-icon"
+          aria-label="Mulai ulang percakapan"
+          title="Mulai ulang percakapan"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="live-agent-close-btn"
+          class="btn btn-close-red"
+          aria-label="Tutup jendela chat Live Agent"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="live-agent-messages"
+      class="chat-messages"
+      role="log"
+      aria-live="polite"
+      aria-label="Riwayat percakapan Live Agent"
+    ></div>
+
+    <div
+      id="live-agent-quick-chips"
+      class="chat-quick-chips"
+      aria-label="Pertanyaan cepat"
+    ></div>
+
+    <form id="live-agent-form" class="chat-composer">
+      <label for="live-agent-input" class="sr-only">Tulis pertanyaan Anda untuk Live Agent Pusaka</label>
+      <input
+        id="live-agent-input"
+        class="form-input chat-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Tulis pertanyaan Anda di sini…"
+        required
+      >
+      <button type="submit" class="btn btn-primary chat-send-btn" aria-label="Kirim pesan">Kirim</button>
+    </form>
+  </section>
+
+  <!-- Adzan Reminder Notification Toast -->
+  <div id="adzan-toast" class="adzan-toast" hidden role="alert" aria-live="assertive"></div>
+
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+{
+  "primitive": {
+    "color": {
+      "teal": {
+        "50": { "value": "#E9F8F5", "type": "color", "description": "Hero background & brand soft surface (Light)" },
+        "100": { "value": "#C8ECE5", "type": "color", "description": "Subtle border tint (Light)" },
+        "200": { "value": "#99E2D4", "type": "color", "description": "Active nav indicator border & Dark FAB highlight border" },
+        "300": { "value": "#66DEC9", "type": "color", "description": "Light FAB highlight border" },
+        "400": { "value": "#42D7BE", "type": "color", "description": "Official Pusaka logo teal & Dark primary brand" },
+        "500": { "value": "#28BBA3", "type": "color", "description": "Dark primary hover & Light skyline dove" },
+        "700": { "value": "#0C6F62", "type": "color", "description": "Light primary brand (WCAG AA/AAA on white)" },
+        "800": { "value": "#08584E", "type": "color", "description": "Light primary hover" },
+        "950": { "value": "#042B27", "type": "color", "description": "Dark brand-on-primary text" }
+      },
+      "indigo": {
+        "500": { "value": "#6470E7", "type": "color", "description": "Official Pusaka logo secondary indigo" },
+        "700": { "value": "#434EC7", "type": "color", "description": "Deep indigo accent" }
+      },
+      "slate": {
+        "50": { "value": "#F6FAF9", "type": "color", "description": "Light page background & lightText base" },
+        "100": { "value": "#ECF4F2", "type": "color", "description": "Light subtle surface" },
+        "lightText": { "value": "#F1F5F9", "type": "color", "description": "Dark mode primary heading text" },
+        "200": { "value": "#E2E8F0", "type": "color", "description": "Dark secondary brand text" },
+        "300": { "value": "#CBD5E1", "type": "color", "description": "Dark mode body text" },
+        "400": { "value": "#94A3B8", "type": "color", "description": "Dark mode muted text" },
+        "500": { "value": "#64748B", "type": "color", "description": "Strong border neutral" },
+        "600": { "value": "#475569", "type": "color", "description": "Light mode muted text" },
+        "700": { "value": "#334155", "type": "color", "description": "Light mode body text" },
+        "900": { "value": "#0F172A", "type": "color", "description": "Light mode primary heading text" }
+      },
+      "deep": {
+        "700": { "value": "#243840", "type": "color", "description": "Dark subtle border" },
+        "800": { "value": "#1A2B32", "type": "color", "description": "Dark subtle surface" },
+        "850": { "value": "#132026", "type": "color", "description": "Dark card surface" },
+        "900": { "value": "#0E2125", "type": "color", "description": "Dark hero surface" },
+        "950": { "value": "#0B1316", "type": "color", "description": "Dark page canvas" }
+      },
+      "amber": {
+        "100": { "value": "#FEF3C7", "type": "color", "description": "Light warm badge background" },
+        "400": { "value": "#FBBF24", "type": "color", "description": "Dark warm badge text" },
+        "800": { "value": "#92400E", "type": "color", "description": "Light warm badge text" },
+        "950": { "value": "#2D2209", "type": "color", "description": "Dark warm badge background" }
+      },
+      "red": {
+        "50": { "value": "#FEF2F2", "type": "color", "description": "Light calendar red-date cell background" },
+        "100": { "value": "#FEE2E2", "type": "color", "description": "Light danger badge background" },
+        "200": { "value": "#FECACA", "type": "color", "description": "Light calendar red-date border" },
+        "300": { "value": "#FCA5A5", "type": "color", "description": "Dark calendar red-date & danger text" },
+        "400": { "value": "#F87171", "type": "color", "description": "Danger tint" },
+        "600": { "value": "#DC2626", "type": "color", "description": "Dark pinned close button background" },
+        "700": { "value": "#B91C1C", "type": "color", "description": "Light pinned close button & red-date text" },
+        "800": { "value": "#991B1B", "type": "color", "description": "Light danger button hover" },
+        "950": { "value": "#3B1214", "type": "color", "description": "Dark danger & calendar red-date surface" }
+      },
+      "emerald": {
+        "400": { "value": "#34D399", "type": "color", "description": "Dark Live Agent online indicator dot" },
+        "500": { "value": "#10B981", "type": "color", "description": "Light Live Agent online indicator dot" }
+      },
+      "skyline": {
+        "lightBack": { "value": "#C3E3DD", "type": "color" },
+        "lightFront": { "value": "#9FD4CA", "type": "color" },
+        "darkBack": { "value": "#143238", "type": "color" },
+        "darkFront": { "value": "#1C454D", "type": "color" }
+      },
+      "white": { "value": "#FFFFFF", "type": "color" }
+    },
+    "fontFamilies": {
+      "heading": { "value": "Lexend", "type": "fontFamilies" },
+      "body": { "value": "Source Sans 3", "type": "fontFamilies" },
+      "mono": { "value": "SFMono-Regular", "type": "fontFamilies" }
+    },
+    "fontWeights": {
+      "regular": { "value": "Regular", "type": "fontWeights" },
+      "medium": { "value": "Medium", "type": "fontWeights" },
+      "semibold": { "value": "SemiBold", "type": "fontWeights" },
+      "bold": { "value": "Bold", "type": "fontWeights" }
+    },
+    "fontSizes": {
+      "xs": { "value": "12px", "type": "fontSizes" },
+      "sm": { "value": "14px", "type": "fontSizes" },
+      "base": { "value": "16px", "type": "fontSizes" },
+      "lg": { "value": "18px", "type": "fontSizes" },
+      "xl": { "value": "20px", "type": "fontSizes" },
+      "2xl": { "value": "24px", "type": "fontSizes" },
+      "3xl": { "value": "30px", "type": "fontSizes" },
+      "4xl": { "value": "36px", "type": "fontSizes" }
+    },
+    "lineHeights": {
+      "tight": { "value": "120%", "type": "lineHeights" },
+      "heading": { "value": "125%", "type": "lineHeights" },
+      "snug": { "value": "130%", "type": "lineHeights" },
+      "normal": { "value": "150%", "type": "lineHeights" },
+      "body": { "value": "160%", "type": "lineHeights" }
+    },
+    "letterSpacing": {
+      "heading": { "value": "-1.5%", "type": "letterSpacing" },
+      "normal": { "value": "0%", "type": "letterSpacing" },
+      "eyebrow": { "value": "4%", "type": "letterSpacing" }
+    },
+    "spacing": {
+      "1": { "value": "4px", "type": "spacing" },
+      "2": { "value": "8px", "type": "spacing" },
+      "3": { "value": "12px", "type": "spacing" },
+      "4": { "value": "16px", "type": "spacing" },
+      "5": { "value": "20px", "type": "spacing" },
+      "6": { "value": "24px", "type": "spacing" },
+      "8": { "value": "32px", "type": "spacing" },
+      "10": { "value": "40px", "type": "spacing" },
+      "12": { "value": "48px", "type": "spacing" },
+      "16": { "value": "64px", "type": "spacing" }
+    },
+    "borderRadius": {
+      "sm": { "value": "6px", "type": "borderRadius" },
+      "md": { "value": "8px", "type": "borderRadius" },
+      "lg": { "value": "12px", "type": "borderRadius" },
+      "xl": { "value": "16px", "type": "borderRadius" },
+      "full": { "value": "9999px", "type": "borderRadius" }
+    },
+    "borderWidth": {
+      "thin": { "value": "1px", "type": "borderWidth" },
+      "medium": { "value": "2px", "type": "borderWidth" },
+      "focus": { "value": "3px", "type": "borderWidth" }
+    },
+    "sizing": {
+      "touchMin": { "value": "44px", "type": "sizing" },
+      "fabMin": { "value": "54px", "type": "sizing" },
+      "headerMobile": { "value": "58px", "type": "sizing" },
+      "headerDesktop": { "value": "68px", "type": "sizing" },
+      "bottomNav": { "value": "68px", "type": "sizing" },
+      "containerMax": { "value": "1200px", "type": "sizing" }
+    }
+  },
+  "semantic/light": {
+    "surface": {
+      "page": { "value": "{color.slate.50}", "type": "color", "description": "Default page background" },
+      "card": { "value": "{color.white}", "type": "color", "description": "Card & modal surface" },
+      "subtle": { "value": "{color.slate.100}", "type": "color", "description": "Subtle panel & secondary container" },
+      "hero": { "value": "{color.teal.50}", "type": "color", "description": "Hero & chat header surface" },
+      "header": { "value": "rgba(246, 250, 249, 0.94)", "type": "color", "description": "Sticky translucent header" },
+      "scrim": { "value": "rgba(15, 23, 42, 0.56)", "type": "color", "description": "Modal & drawer backdrop overlay" }
+    },
+    "text": {
+      "primary": { "value": "{color.slate.900}", "type": "color", "description": "Headings & high-emphasis copy (16.97:1 on page)" },
+      "body": { "value": "{color.slate.700}", "type": "color", "description": "Body paragraphs (10.35:1 on card)" },
+      "muted": { "value": "{color.slate.600}", "type": "color", "description": "Metadata & helper captions (7.58:1 on card)" }
+    },
+    "brand": {
+      "primary": { "value": "{color.teal.700}", "type": "color", "description": "Primary action & accent (6.06:1 on card)" },
+      "primaryHover": { "value": "{color.teal.800}", "type": "color", "description": "Primary hover state" },
+      "onPrimary": { "value": "{color.white}", "type": "color", "description": "Text & icons on brand primary" },
+      "secondary": { "value": "{color.slate.900}", "type": "color", "description": "High-contrast neutral surface/ink" },
+      "softBg": { "value": "{color.teal.50}", "type": "color", "description": "Soft teal highlight fill" },
+      "logoTeal": { "value": "{color.teal.400}", "type": "color", "description": "Pusaka waterdrop logo teal" },
+      "logoIndigo": { "value": "{color.indigo.500}", "type": "color", "description": "Pusaka waterdrop logo indigo" }
+    },
+    "accent": {
+      "warmBg": { "value": "{color.amber.100}", "type": "color", "description": "Next prayer & ASN badge fill" },
+      "warmText": { "value": "{color.amber.800}", "type": "color", "description": "Warm badge text (6.37:1)" }
+    },
+    "status": {
+      "dangerBg": { "value": "{color.red.100}", "type": "color", "description": "Danger & red-date badge background" },
+      "dangerText": { "value": "{color.red.700}", "type": "color", "description": "Danger text (5.30:1)" },
+      "online": { "value": "{color.emerald.500}", "type": "color", "description": "Live Agent online indicator" }
+    },
+    "btn": {
+      "dangerBg": { "value": "{color.red.700}", "type": "color", "description": "Pinned red close button fill" },
+      "dangerHover": { "value": "{color.red.800}", "type": "color", "description": "Pinned red close button hover" },
+      "dangerText": { "value": "{color.white}", "type": "color", "description": "Text on red close button" }
+    },
+    "calendar": {
+      "redBg": { "value": "{color.red.50}", "type": "color", "description": "National holiday / joint leave cell fill" },
+      "redBorder": { "value": "{color.red.200}", "type": "color", "description": "Holiday cell border" },
+      "redText": { "value": "{color.red.700}", "type": "color", "description": "Holiday & Sunday text" }
+    },
+    "border": {
+      "subtle": { "value": "{color.teal.100}", "type": "color", "description": "Default card & divider border" },
+      "strong": { "value": "{color.slate.500}", "type": "color", "description": "Input & focusable control border" }
+    },
+    "focus": {
+      "ring": { "value": "{color.teal.700}", "type": "color", "description": "3px keyboard focus-visible outline" }
+    },
+    "nav": {
+      "indicatorBg": { "value": "{color.teal.50}", "type": "color" },
+      "indicatorBorder": { "value": "{color.teal.200}", "type": "color" }
+    },
+    "fab": {
+      "ring": { "value": "rgba(12, 111, 98, 0.24)", "type": "color", "description": "Outer highlight ring on Live Agent FAB" },
+      "highlightBorder": { "value": "{color.teal.300}", "type": "color" }
+    },
+    "skyline": {
+      "back": { "value": "{color.skyline.lightBack}", "type": "color" },
+      "front": { "value": "{color.skyline.lightFront}", "type": "color" },
+      "dove": { "value": "{color.teal.500}", "type": "color" }
+    },
+    "shadow": {
+      "sm": {
+        "value": { "x": "0", "y": "1", "blur": "2", "spread": "0", "color": "rgba(15, 23, 42, 0.05)", "type": "dropShadow" },
+        "type": "boxShadow"
+      },
+      "md": {
+        "value": { "x": "0", "y": "6", "blur": "18", "spread": "0", "color": "rgba(15, 23, 42, 0.08)", "type": "dropShadow" },
+        "type": "boxShadow"
+      },
+      "lg": {
+        "value": { "x": "0", "y": "16", "blur": "36", "spread": "0", "color": "rgba(15, 23, 42, 0.14)", "type": "dropShadow" },
+        "type": "boxShadow"
+      }
+    }
+  },
+  "semantic/dark": {
+    "surface": {
+      "page": { "value": "{color.deep.950}", "type": "color" },
+      "card": { "value": "{color.deep.850}", "type": "color" },
+      "subtle": { "value": "{color.deep.800}", "type": "color" },
+      "hero": { "value": "{color.deep.900}", "type": "color" },
+      "header": { "value": "rgba(11, 19, 22, 0.94)", "type": "color" },
+      "scrim": { "value": "rgba(2, 8, 12, 0.72)", "type": "color" }
+    },
+    "text": {
+      "primary": { "value": "{color.slate.lightText}", "type": "color" },
+      "body": { "value": "{color.slate.300}", "type": "color" },
+      "muted": { "value": "{color.slate.400}", "type": "color" }
+    },
+    "brand": {
+      "primary": { "value": "{color.teal.400}", "type": "color" },
+      "primaryHover": { "value": "{color.teal.500}", "type": "color" },
+      "onPrimary": { "value": "{color.teal.950}", "type": "color" },
+      "secondary": { "value": "{color.slate.200}", "type": "color" },
+      "softBg": { "value": "{color.deep.800}", "type": "color" },
+      "logoTeal": { "value": "{color.teal.400}", "type": "color" },
+      "logoIndigo": { "value": "{color.indigo.500}", "type": "color" }
+    },
+    "accent": {
+      "warmBg": { "value": "{color.amber.950}", "type": "color" },
+      "warmText": { "value": "{color.amber.400}", "type": "color" }
+    },
+    "status": {
+      "dangerBg": { "value": "{color.red.950}", "type": "color" },
+      "dangerText": { "value": "{color.red.300}", "type": "color" },
+      "online": { "value": "{color.emerald.400}", "type": "color" }
+    },
+    "btn": {
+      "dangerBg": { "value": "{color.red.600}", "type": "color" },
+      "dangerHover": { "value": "{color.red.700}", "type": "color" },
+      "dangerText": { "value": "{color.white}", "type": "color" }
+    },
+    "calendar": {
+      "redBg": { "value": "{color.red.950}", "type": "color" },
+      "redBorder": { "value": "{color.red.700}", "type": "color" },
+      "redText": { "value": "{color.red.300}", "type": "color" }
+    },
+    "border": {
+      "subtle": { "value": "{color.deep.700}", "type": "color" },
+      "strong": { "value": "{color.slate.500}", "type": "color" }
+    },
+    "focus": {
+      "ring": { "value": "{color.teal.400}", "type": "color" }
+    },
+    "nav": {
+      "indicatorBg": { "value": "{color.deep.800}", "type": "color" },
+      "indicatorBorder": { "value": "{color.deep.700}", "type": "color" }
+    },
+    "fab": {
+      "ring": { "value": "rgba(66, 215, 190, 0.28)", "type": "color" },
+      "highlightBorder": { "value": "{color.teal.200}", "type": "color" }
+    },
+    "skyline": {
+      "back": { "value": "{color.skyline.darkBack}", "type": "color" },
+      "front": { "value": "{color.skyline.darkFront}", "type": "color" },
+      "dove": { "value": "{color.teal.400}", "type": "color" }
+    },
+    "shadow": {
+      "sm": {
+        "value": { "x": "0", "y": "1", "blur": "2", "spread": "0", "color": "rgba(0, 0, 0, 0.28)", "type": "dropShadow" },
+        "type": "boxShadow"
+      },
+      "md": {
+        "value": { "x": "0", "y": "8", "blur": "20", "spread": "0", "color": "rgba(0, 0, 0, 0.36)", "type": "dropShadow" },
+        "type": "boxShadow"
+      },
+      "lg": {
+        "value": { "x": "0", "y": "20", "blur": "40", "spread": "0", "color": "rgba(0, 0, 0, 0.48)", "type": "dropShadow" },
+        "type": "boxShadow"
+      }
+    }
+  },
+  "component": {
+    "typography": {
+      "heading": {
+        "h1": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.bold}",
+            "fontSize": "{fontSizes.4xl}",
+            "lineHeight": "{lineHeights.heading}",
+            "letterSpacing": "{letterSpacing.heading}"
+          },
+          "type": "typography"
+        },
+        "h2": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.bold}",
+            "fontSize": "{fontSizes.3xl}",
+            "lineHeight": "{lineHeights.heading}",
+            "letterSpacing": "{letterSpacing.heading}"
+          },
+          "type": "typography"
+        },
+        "h3": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.bold}",
+            "fontSize": "{fontSizes.2xl}",
+            "lineHeight": "{lineHeights.heading}",
+            "letterSpacing": "{letterSpacing.heading}"
+          },
+          "type": "typography"
+        },
+        "h4": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.semibold}",
+            "fontSize": "{fontSizes.xl}",
+            "lineHeight": "{lineHeights.heading}",
+            "letterSpacing": "{letterSpacing.heading}"
+          },
+          "type": "typography"
+        },
+        "card": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.bold}",
+            "fontSize": "{fontSizes.lg}",
+            "lineHeight": "{lineHeights.heading}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography"
+        }
+      },
+      "body": {
+        "elderly": {
+          "value": {
+            "fontFamily": "{fontFamilies.body}",
+            "fontWeight": "{fontWeights.regular}",
+            "fontSize": "{fontSizes.lg}",
+            "lineHeight": "{lineHeights.body}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "Ramah Lansia base scale (18px)"
+        },
+        "base": {
+          "value": {
+            "fontFamily": "{fontFamilies.body}",
+            "fontWeight": "{fontWeights.regular}",
+            "fontSize": "{fontSizes.base}",
+            "lineHeight": "{lineHeights.body}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography"
+        },
+        "small": {
+          "value": {
+            "fontFamily": "{fontFamilies.body}",
+            "fontWeight": "{fontWeights.regular}",
+            "fontSize": "{fontSizes.sm}",
+            "lineHeight": "{lineHeights.normal}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography"
+        }
+      },
+      "ui": {
+        "button": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.semibold}",
+            "fontSize": "{fontSizes.sm}",
+            "lineHeight": "{lineHeights.tight}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography"
+        },
+        "badge": {
+          "value": {
+            "fontFamily": "{fontFamilies.body}",
+            "fontWeight": "{fontWeights.semibold}",
+            "fontSize": "{fontSizes.xs}",
+            "lineHeight": "{lineHeights.snug}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography"
+        },
+        "eyebrow": {
+          "value": {
+            "fontFamily": "{fontFamilies.heading}",
+            "fontWeight": "{fontWeights.bold}",
+            "fontSize": "{fontSizes.xs}",
+            "lineHeight": "{lineHeights.snug}",
+            "letterSpacing": "{letterSpacing.eyebrow}"
+          },
+          "type": "typography"
+        }
+      },
+      "mono": {
+        "token": {
+          "value": {
+            "fontFamily": "{fontFamilies.mono}",
+            "fontWeight": "{fontWeights.regular}",
+            "fontSize": "{fontSizes.xs}",
+            "lineHeight": "{lineHeights.normal}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography"
+        }
+      }
+    },
+    "button": {
+      "radius": { "value": "{borderRadius.md}", "type": "borderRadius" },
+      "minHeight": { "value": "{sizing.touchMin}", "type": "sizing" }
+    },
+    "card": {
+      "radius": { "value": "{borderRadius.lg}", "type": "borderRadius" },
+      "borderWidth": { "value": "{borderWidth.thin}", "type": "borderWidth" },
+      "padding": { "value": "{spacing.6}", "type": "spacing" }
+    },
+    "input": {
+      "radius": { "value": "{borderRadius.md}", "type": "borderRadius" },
+      "minHeight": { "value": "{sizing.touchMin}", "type": "sizing" }
+    },
+    "badge": {
+      "radius": { "value": "{borderRadius.sm}", "type": "borderRadius" }
+    },
+    "modal": {
+      "radius": { "value": "{borderRadius.xl}", "type": "borderRadius" }
+    },
+    "fab": {
+      "radius": { "value": "{borderRadius.full}", "type": "borderRadius" },
+      "minHeight": { "value": "{sizing.fabMin}", "type": "sizing" }
+    }
+  },
+  "$themes": [
+    {
+      "id": "pusaka-light",
+      "name": "Light Mode",
+      "selectedTokenSets": {
+        "primitive": "source",
+        "semantic/light": "enabled",
+        "semantic/dark": "disabled",
+        "component": "enabled"
+      }
+    },
+    {
+      "id": "pusaka-dark",
+      "name": "Dark Mode",
+      "selectedTokenSets": {
+        "primitive": "source",
+        "semantic/light": "disabled",
+        "semantic/dark": "enabled",
+        "component": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": ["primitive", "semantic/light", "semantic/dark", "component"]
+  }
+}

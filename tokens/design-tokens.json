@@ -1,0 +1,216 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "name": "Pusaka Kemenag Design System",
+  "version": "2.1.0",
+  "designRead": {
+    "pageKind": "Public religious & civic super-portal",
+    "audience": "Indonesian citizens across 6 faiths and Kemenag civil servants",
+    "visualLanguage": "Calm, clean, high-contrast civic-editorial anchored in Pusaka Logo Teal",
+    "dials": {
+      "ENERGY": 1,
+      "RHYTHM": 2,
+      "MOTION": 1
+    }
+  },
+  "primitive": {
+    "color": {
+      "teal": {
+        "50": "#E9F8F5",
+        "100": "#C8ECE5",
+        "200": "#99E2D4",
+        "300": "#66DEC9",
+        "400": "#42D7BE",
+        "500": "#28BBA3",
+        "700": "#0C6F62",
+        "800": "#08584E",
+        "950": "#042B27"
+      },
+      "indigo": {
+        "500": "#6470E7",
+        "700": "#434EC7"
+      },
+      "slate": {
+        "50": "#F6FAF9",
+        "100": "#ECF4F2",
+        "200": "#E2E8F0",
+        "300": "#CBD5E1",
+        "400": "#94A3B8",
+        "500": "#64748B",
+        "600": "#475569",
+        "700": "#334155",
+        "900": "#0F172A"
+      },
+      "deep": {
+        "950": "#0B1316",
+        "900": "#0E2125",
+        "850": "#132026",
+        "800": "#1A2B32",
+        "700": "#243840"
+      },
+      "amber": {
+        "100": "#FEF3C7",
+        "400": "#FBBF24",
+        "800": "#92400E",
+        "950": "#2D2209"
+      },
+      "red": {
+        "50": "#FEF2F2",
+        "100": "#FEE2E2",
+        "200": "#FECACA",
+        "300": "#FCA5A5",
+        "400": "#F87171",
+        "600": "#DC2626",
+        "700": "#B91C1C",
+        "800": "#991B1B",
+        "950": "#3B1214"
+      },
+      "emerald": {
+        "400": "#34D399",
+        "500": "#10B981"
+      },
+      "white": "#FFFFFF"
+    },
+    "fontFamily": {
+      "heading": "'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "body": "'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "mono": "'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace"
+    },
+    "fontSize": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem"
+    },
+    "spacing": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "5": "1.25rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "10": "2.5rem",
+      "12": "3rem",
+      "16": "4rem"
+    },
+    "radius": {
+      "sm": "6px",
+      "md": "8px",
+      "lg": "12px",
+      "xl": "16px",
+      "full": "9999px"
+    },
+    "duration": {
+      "fast": "150ms",
+      "normal": "200ms"
+    }
+  },
+  "semantic": {
+    "light": {
+      "surfacePage": "{primitive.color.slate.50}",
+      "surfaceCard": "{primitive.color.white}",
+      "surfaceSubtle": "{primitive.color.slate.100}",
+      "surfaceHero": "{primitive.color.teal.50}",
+      "surfaceScrim": "rgba(15, 23, 42, 0.56)",
+      "textPrimary": "{primitive.color.slate.900}",
+      "textBody": "{primitive.color.slate.700}",
+      "textMuted": "{primitive.color.slate.600}",
+      "brandPrimary": "{primitive.color.teal.700}",
+      "brandPrimaryHover": "{primitive.color.teal.800}",
+      "brandOnPrimary": "{primitive.color.white}",
+      "brandSecondary": "{primitive.color.slate.900}",
+      "brandSoftBg": "{primitive.color.teal.50}",
+      "brandLogoTeal": "{primitive.color.teal.400}",
+      "brandLogoIndigo": "{primitive.color.indigo.500}",
+      "accentWarmBg": "{primitive.color.amber.100}",
+      "accentWarmText": "{primitive.color.amber.800}",
+      "statusDangerBg": "{primitive.color.red.100}",
+      "statusDangerText": "{primitive.color.red.700}",
+      "btnDangerBg": "{primitive.color.red.700}",
+      "btnDangerHover": "{primitive.color.red.800}",
+      "btnDangerText": "{primitive.color.white}",
+      "calendarRedBg": "{primitive.color.red.50}",
+      "calendarRedBorder": "{primitive.color.red.200}",
+      "calendarRedText": "{primitive.color.red.700}",
+      "borderSubtle": "{primitive.color.teal.100}",
+      "borderStrong": "{primitive.color.slate.500}",
+      "focusRing": "#0C6F62",
+      "navIndicatorBg": "{primitive.color.teal.50}",
+      "navIndicatorBorder": "{primitive.color.teal.200}",
+      "statusOnline": "{primitive.color.emerald.500}",
+      "fabRing": "rgba(12, 111, 98, 0.24)",
+      "fabHighlightBorder": "{primitive.color.teal.300}",
+      "skylineBack": "#C3E3DD",
+      "skylineFront": "#9FD4CA",
+      "skylineDove": "#28BBA3"
+    },
+    "dark": {
+      "surfacePage": "{primitive.color.deep.950}",
+      "surfaceCard": "{primitive.color.deep.850}",
+      "surfaceSubtle": "{primitive.color.deep.800}",
+      "surfaceHero": "{primitive.color.deep.900}",
+      "surfaceScrim": "rgba(2, 8, 12, 0.72)",
+      "textPrimary": "#F1F5F9",
+      "textBody": "{primitive.color.slate.300}",
+      "textMuted": "{primitive.color.slate.400}",
+      "brandPrimary": "{primitive.color.teal.400}",
+      "brandPrimaryHover": "{primitive.color.teal.500}",
+      "brandOnPrimary": "{primitive.color.teal.950}",
+      "brandSecondary": "{primitive.color.slate.200}",
+      "brandSoftBg": "{primitive.color.deep.800}",
+      "brandLogoTeal": "{primitive.color.teal.400}",
+      "brandLogoIndigo": "{primitive.color.indigo.500}",
+      "accentWarmBg": "{primitive.color.amber.950}",
+      "accentWarmText": "{primitive.color.amber.400}",
+      "statusDangerBg": "{primitive.color.red.950}",
+      "statusDangerText": "{primitive.color.red.300}",
+      "btnDangerBg": "{primitive.color.red.600}",
+      "btnDangerHover": "{primitive.color.red.700}",
+      "btnDangerText": "{primitive.color.white}",
+      "calendarRedBg": "{primitive.color.red.950}",
+      "calendarRedBorder": "{primitive.color.red.700}",
+      "calendarRedText": "{primitive.color.red.300}",
+      "borderSubtle": "{primitive.color.deep.700}",
+      "borderStrong": "{primitive.color.slate.500}",
+      "focusRing": "#42D7BE",
+      "navIndicatorBg": "{primitive.color.deep.800}",
+      "navIndicatorBorder": "{primitive.color.deep.700}",
+      "statusOnline": "{primitive.color.emerald.400}",
+      "fabRing": "rgba(66, 215, 190, 0.28)",
+      "fabHighlightBorder": "{primitive.color.teal.200}",
+      "skylineBack": "#143238",
+      "skylineFront": "#1C454D",
+      "skylineDove": "#42D7BE"
+    }
+  },
+  "component": {
+    "button": {
+      "radius": "{primitive.radius.md}",
+      "minHeight": "44px",
+      "transitionDuration": "{primitive.duration.fast}"
+    },
+    "card": {
+      "radius": "{primitive.radius.lg}",
+      "borderWidth": "1px",
+      "padding": "{primitive.spacing.6}"
+    },
+    "input": {
+      "radius": "{primitive.radius.md}",
+      "minHeight": "44px"
+    },
+    "badge": {
+      "radius": "{primitive.radius.sm}"
+    },
+    "modal": {
+      "radius": "{primitive.radius.xl}"
+    },
+    "focus": {
+      "ringWidth": "3px",
+      "ringOffset": "2px"
+    }
+  }
+}

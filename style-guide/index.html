@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Guide (/style-guide) · Pusaka Kemenag</title>
+  <link rel="icon" type="image/png" href="../icon_pusaka.png">
+  <meta name="description" content="Style Guide lengkap Pusaka Kementerian Agama RI: palet warna dan hex, skala tipografi, spasi, radius, daftar komponen utama, serta aset siap impor ke Figma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens/design-tokens.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get('theme');
+      var saved = localStorage.getItem('pusaka-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = qTheme === 'dark' || qTheme === 'light' ? qTheme : (saved || (prefersDark ? 'dark' : 'light'));
+      document.documentElement.setAttribute('data-theme', theme);
+
+      var qFont = params.get('font');
+      var fontScale = qFont === 'large' || qFont === 'standard' ? qFont : (localStorage.getItem('pusaka-font-scale') || 'standard');
+      document.documentElement.setAttribute('data-font-scale', fontScale);
+
+      if (params.get('capture') === '1' || localStorage.getItem('pusaka-reduced-motion') === 'true') {
+        document.documentElement.setAttribute('data-reduced-motion', 'true');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-sg" class="skip-link">Langsung ke konten Style Guide</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-link" aria-label="Kembali ke Portal Pusaka Kemenag">
+        <span class="brand-mark">
+          <img src="../icon_pusaka.png" alt="Logo Pusaka Kemenag" class="brand-logo-img" width="20" height="32">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">PUSAKA Style Guide</span>
+          <span class="brand-subtitle">v2.1 · Figma &amp; Tokens Studio Ready</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi Style Guide">
+        <span id="sg-nav-indicator" class="nav-indicator" aria-hidden="true"></span>
+        <a href="#warna" class="nav-link" data-sg-section="warna" aria-current="page">Warna</a>
+        <a href="#tipografi" class="nav-link" data-sg-section="tipografi">Tipografi</a>
+        <a href="#spasi-grid" class="nav-link" data-sg-section="spasi-grid">Spasi &amp; Grid</a>
+        <a href="#komponen" class="nav-link" data-sg-section="komponen">Komponen</a>
+        <a href="#identitas" class="nav-link" data-sg-section="identitas">Identitas</a>
+        <a href="#ekspor-figma" class="nav-link" data-sg-section="ekspor-figma">Ekspor Figma</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="sg-font-toggle" class="btn btn-secondary" aria-pressed="false" aria-label="Ubah skala huruf standar 16px atau Ramah Lansia 18px" style="min-height: 44px; padding-inline: var(--space-3); font-size: var(--text-xs);">
+          <span id="sg-font-label">16px</span>
+        </button>
+
+        <button type="button" id="sg-theme-toggle" class="btn btn-secondary btn-icon" aria-pressed="false" aria-label="Ubah mode tampilan terang atau gelap">
+          <svg id="sg-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="sg-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="sr-only" id="sg-theme-label">Mode Gelap</span>
+        </button>
+
+        <a href="../index.html" class="btn btn-primary header-asn-btn">Portal Utama</a>
+
+        <button type="button" id="sg-mobile-menu-btn" class="btn btn-secondary btn-icon mobile-menu-trigger" aria-label="Buka menu navigasi Style Guide" aria-expanded="false" aria-controls="sg-mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-sg">
+    <!-- Hero Overview -->
+    <section class="hero-section" style="padding-bottom: var(--space-8);">
+      <div class="container" style="max-width: 960px;">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3);">
+          <span class="badge">Pusaka Teal v2.1</span>
+          <span class="badge badge-warm">WCAG 2.1 AA/AAA</span>
+          <span class="badge">Desktop 1440px &amp; Mobile 390px</span>
+        </div>
+        <h1 class="hero-title">Style Guide &amp; UI Kit Pusaka Kemenag</h1>
+        <p style="font-size: var(--text-lg); color: var(--text-body); max-width: 68ch;">
+          Spesifikasi visual lengkap yang diekstrak langsung dari kode UI terbaru: palet warna semantik Light/Dark beserta kode Hex, skala tipografi Lexend &amp; Source Sans 3, ritme spasi 4px/8px, radius, serta seluruh komponen interaktif siap impor ke Figma.
+        </p>
+
+        <div class="sg-figma-banner">
+          <div style="display: grid; gap: 4px; max-width: 56ch;">
+            <strong style="font-family: var(--font-heading); font-size: var(--text-base); color: var(--text-primary);">Ekspor Token &amp; Impor Layer Editable ke Figma</strong>
+            <span style="font-size: var(--text-xs); color: var(--text-muted);">
+              Gunakan file JSON untuk plugin <strong>Tokens Studio for Figma</strong>, lalu capture halaman ini di lebar <strong>1440px</strong> dan <strong>390px</strong> menggunakan <strong>html.to.design</strong>.
+            </span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+            <a href="../tokens/tokens-studio.json" download="pusaka-tokens-studio.json" class="btn btn-primary">Unduh Tokens Studio JSON</a>
+            <a href="../design-system.html" class="btn btn-secondary">Buka Design System</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Color Palette -->
+    <section id="warna" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">01 · Color Palette &amp; Contrast Roles</span>
+          <h2 class="section-title">Palet Warna Semantik &amp; Primitif</h2>
+          <p class="section-lead">
+            Seluruh warna komponen tidak pernah memakai hex hardcoded (zero-hex rule). Setiap token memiliki peran spesifik di Light Mode maupun Dark Mode dan lolos uji kontras WCAG 2.1.
+          </p>
+        </div>
+
+        <h3 class="sg-token-group-title is-first">Brand &amp; Identitas Logo</h3>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--brand-primary);"></div>
+            <div class="swatch-body">
+              <strong>Brand Primary (Teal Pusaka)</strong>
+              <span class="token-code">--brand-primary</span>
+              <span>Light: <strong>#0C6F62</strong> (6.06:1) · Dark: <strong>#42D7BE</strong> (9.27:1)</span>
+              <span>Peran: Tombol primer, tab aktif, fokus, aksen ikon.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--brand-primary-hover);"></div>
+            <div class="swatch-body">
+              <strong>Brand Primary Hover</strong>
+              <span class="token-code">--brand-primary-hover</span>
+              <span>Light: <strong>#08584E</strong> · Dark: <strong>#28BBA3</strong></span>
+              <span>Peran: Status hover tombol primer &amp; chip aktif.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--brand-on-primary);"></div>
+            <div class="swatch-body">
+              <strong>Brand On Primary</strong>
+              <span class="token-code">--brand-on-primary</span>
+              <span>Light: <strong>#FFFFFF</strong> (6.06:1) · Dark: <strong>#042B27</strong> (8.47:1)</span>
+              <span>Peran: Teks &amp; ikon di atas latar Brand Primary.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="display: grid; grid-template-columns: 1fr 1fr;">
+              <div style="background-color: var(--brand-logo-teal);"></div>
+              <div style="background-color: var(--brand-logo-indigo);"></div>
+            </div>
+            <div class="swatch-body">
+              <strong>Aksen Asli Logo Tetes Air</strong>
+              <span class="token-code">--brand-logo-teal / --brand-logo-indigo</span>
+              <span>Teal: <strong>#42D7BE</strong> · Indigo: <strong>#6470E7</strong></span>
+              <span>Peran: Garis aksen atas header &amp; identitas logo resmi.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sg-token-group-title">Surface, Background &amp; Border</h3>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--surface-page);"></div>
+            <div class="swatch-body">
+              <strong>Surface Page (Kanvas Utama)</strong>
+              <span class="token-code">--surface-page</span>
+              <span>Light: <strong>#F6FAF9</strong> · Dark: <strong>#0B1316</strong></span>
+              <span>Peran: Latar dasar halaman &amp; ruang pesan chat.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--surface-card);"></div>
+            <div class="swatch-body">
+              <strong>Surface Card &amp; Modal</strong>
+              <span class="token-code">--surface-card</span>
+              <span>Light: <strong>#FFFFFF</strong> · Dark: <strong>#132026</strong></span>
+              <span>Peran: Kartu layanan, modal, drawer, dan jendela chat.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--surface-subtle);"></div>
+            <div class="swatch-body">
+              <strong>Surface Subtle</strong>
+              <span class="token-code">--surface-subtle</span>
+              <span>Light: <strong>#ECF4F2</strong> · Dark: <strong>#1A2B32</strong></span>
+              <span>Peran: Baris toggle, toolbar lokasi, kotak info sekunder.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--surface-hero);"></div>
+            <div class="swatch-body">
+              <strong>Surface Hero &amp; Chat Header</strong>
+              <span class="token-code">--surface-hero</span>
+              <span>Light: <strong>#E9F8F5</strong> · Dark: <strong>#0E2125</strong></span>
+              <span>Peran: Area hero, CTA Design System, header panel chat.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--border-subtle);"></div>
+            <div class="swatch-body">
+              <strong>Border Subtle</strong>
+              <span class="token-code">--border-subtle</span>
+              <span>Light: <strong>#C8ECE5</strong> · Dark: <strong>#243840</strong></span>
+              <span>Peran: Garis tepi kartu, divider, tombol sekunder.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--border-strong);"></div>
+            <div class="swatch-body">
+              <strong>Border Strong</strong>
+              <span class="token-code">--border-strong</span>
+              <span>Light: <strong>#64748B</strong> · Dark: <strong>#64748B</strong></span>
+              <span>Peran: Border input, select, switch, dan hover sekunder.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sg-token-group-title">Tipografi &amp; Keterbacaan</h3>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--text-primary);"></div>
+            <div class="swatch-body">
+              <strong>Text Primary (Judul)</strong>
+              <span class="token-code">--text-primary</span>
+              <span>Light: <strong>#0F172A</strong> (16.97:1) · Dark: <strong>#F1F5F9</strong> (17.13:1)</span>
+              <span>Peran: Judul H1-H4, label penting, isi chat petugas.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--text-body);"></div>
+            <div class="swatch-body">
+              <strong>Text Body (Paragraf)</strong>
+              <span class="token-code">--text-body</span>
+              <span>Light: <strong>#334155</strong> (10.35:1) · Dark: <strong>#CBD5E1</strong> (11.21:1)</span>
+              <span>Peran: Teks deskripsi, paragraf berita, teks doa.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--text-muted);"></div>
+            <div class="swatch-body">
+              <strong>Text Muted (Sekunder)</strong>
+              <span class="token-code">--text-muted</span>
+              <span>Light: <strong>#475569</strong> (7.58:1) · Dark: <strong>#94A3B8</strong> (6.49:1)</span>
+              <span>Peran: Keterangan waktu, placeholder, metadata kartu.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sg-token-group-title">Status, Kalender Tanggal Merah &amp; Live Agent</h3>
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-preview" style="display: grid; grid-template-columns: 1fr 1fr;">
+              <div style="background-color: var(--accent-warm-bg);"></div>
+              <div style="background-color: var(--accent-warm-text);"></div>
+            </div>
+            <div class="swatch-body">
+              <strong>Warm Accent (Jadwal &amp; Simulasi)</strong>
+              <span class="token-code">--accent-warm-bg / --accent-warm-text</span>
+              <span>Light: <strong>#FEF3C7 / #92400E</strong> · Dark: <strong>#2D2209 / #FBBF24</strong></span>
+              <span>Peran: Hitung mundur sholat berikutnya, notice simulasi, badge ASN.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="display: grid; grid-template-columns: 1fr 1fr;">
+              <div style="background-color: var(--status-danger-bg);"></div>
+              <div style="background-color: var(--btn-danger-bg);"></div>
+            </div>
+            <div class="swatch-body">
+              <strong>Danger &amp; Tombol Tutup Merah</strong>
+              <span class="token-code">--btn-danger-bg / --calendar-red-text</span>
+              <span>Light: <strong>#B91C1C</strong> · Dark: <strong>#DC2626 / #FCA5A5</strong></span>
+              <span>Peran: Tombol tutup modal/chat pinned &amp; tanggal merah kalender.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="display: grid; grid-template-columns: 1fr 1fr;">
+              <div style="background-color: var(--status-online);"></div>
+              <div style="background-color: var(--fab-highlight-border);"></div>
+            </div>
+            <div class="swatch-body">
+              <strong>Live Agent Online &amp; Highlight</strong>
+              <span class="token-code">--status-online / --fab-highlight-border</span>
+              <span>Light: <strong>#10B981 / #66DEC9</strong> · Dark: <strong>#34D399 / #99E2D4</strong></span>
+              <span>Peran: Titik indikator petugas aktif &amp; border sorot tombol FAB.</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-preview" style="background-color: var(--focus-ring);"></div>
+            <div class="swatch-body">
+              <strong>Focus Ring (Aksesibilitas 3px)</strong>
+              <span class="token-code">--focus-ring</span>
+              <span>Light: <strong>#0C6F62</strong> · Dark: <strong>#42D7BE</strong></span>
+              <span>Peran: Outline fokus keyboard 3px pada seluruh elemen interaktif.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sg-token-group-title">Skala Primitif (--p-*)</h3>
+        <div class="sg-primitive-grid">
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-50);"></div><div class="sg-primitive-meta"><strong>teal-50</strong><span>#E9F8F5</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-100);"></div><div class="sg-primitive-meta"><strong>teal-100</strong><span>#C8ECE5</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-200);"></div><div class="sg-primitive-meta"><strong>teal-200</strong><span>#99E2D4</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-300);"></div><div class="sg-primitive-meta"><strong>teal-300</strong><span>#66DEC9</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-400);"></div><div class="sg-primitive-meta"><strong>teal-400</strong><span>#42D7BE</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-500);"></div><div class="sg-primitive-meta"><strong>teal-500</strong><span>#28BBA3</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-700);"></div><div class="sg-primitive-meta"><strong>teal-700</strong><span>#0C6F62</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-800);"></div><div class="sg-primitive-meta"><strong>teal-800</strong><span>#08584E</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-teal-950);"></div><div class="sg-primitive-meta"><strong>teal-950</strong><span>#042B27</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-indigo-500);"></div><div class="sg-primitive-meta"><strong>indigo-500</strong><span>#6470E7</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-indigo-700);"></div><div class="sg-primitive-meta"><strong>indigo-700</strong><span>#434EC7</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-emerald-400);"></div><div class="sg-primitive-meta"><strong>emerald-400</strong><span>#34D399</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-emerald-500);"></div><div class="sg-primitive-meta"><strong>emerald-500</strong><span>#10B981</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-amber-100);"></div><div class="sg-primitive-meta"><strong>amber-100</strong><span>#FEF3C7</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-amber-400);"></div><div class="sg-primitive-meta"><strong>amber-400</strong><span>#FBBF24</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-amber-800);"></div><div class="sg-primitive-meta"><strong>amber-800</strong><span>#92400E</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-red-100);"></div><div class="sg-primitive-meta"><strong>red-100</strong><span>#FEE2E2</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-red-300);"></div><div class="sg-primitive-meta"><strong>red-300</strong><span>#FCA5A5</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-red-600);"></div><div class="sg-primitive-meta"><strong>red-600</strong><span>#DC2626</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-red-700);"></div><div class="sg-primitive-meta"><strong>red-700</strong><span>#B91C1C</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-slate-50);"></div><div class="sg-primitive-meta"><strong>slate-50</strong><span>#F6FAF9</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-slate-700);"></div><div class="sg-primitive-meta"><strong>slate-700</strong><span>#334155</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-slate-900);"></div><div class="sg-primitive-meta"><strong>slate-900</strong><span>#0F172A</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-deep-850);"></div><div class="sg-primitive-meta"><strong>deep-850</strong><span>#132026</span></div></div>
+          <div class="sg-primitive-chip"><div class="sg-primitive-color" style="background-color: var(--p-deep-950);"></div><div class="sg-primitive-meta"><strong>deep-950</strong><span>#0B1316</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Typography Scale -->
+    <section id="tipografi" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">02 · Typography Scale</span>
+          <h2 class="section-title">Tipografi (Lexend &amp; Source Sans 3)</h2>
+          <p class="section-lead">
+            Menggunakan pasangan font Corporate Trust: <strong>Lexend</strong> untuk judul &amp; label interaktif serta <strong>Source Sans 3</strong> untuk teks isi. Mendukung skala Ramah Lansia (root 18px) dan angka <code>tabular-nums</code>.
+          </p>
+        </div>
+
+        <div class="sg-type-table">
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-4xl · H1 Hero Display</span>
+              <p style="font-family: var(--font-heading); font-size: var(--text-4xl); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--text-primary); margin-top: var(--space-1);">
+                Satu Portal Layanan Keagamaan
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Lexend</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">36px (2.25rem) / 700</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.25 (45px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">-0.015em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-3xl · H2 Section Heading</span>
+              <p style="font-family: var(--font-heading); font-size: var(--text-3xl); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--text-primary); margin-top: var(--space-1);">
+                Jadwal Sholat &amp; Arah Kiblat
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Lexend</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">30px (1.875rem) / 700</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.25 (37.5px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">-0.015em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-2xl · H3 Modal &amp; CTA Heading</span>
+              <p style="font-family: var(--font-heading); font-size: var(--text-2xl); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--text-primary); margin-top: var(--space-1);">
+                Portal Agama &amp; Layanan Publik
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Lexend</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">24px (1.5rem) / 700</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.25 (30px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">-0.015em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-xl · H4 Card &amp; Panel Title</span>
+              <p style="font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--text-primary); margin-top: var(--space-1);">
+                Jadwal Waktu Sholat Hari Ini
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Lexend</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">20px (1.25rem) / 600</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.25 (25px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">-0.015em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-lg · Body Ramah Lansia (Root 18px)</span>
+              <p style="font-size: var(--text-lg); font-weight: 400; line-height: 1.6; color: var(--text-body); margin-top: var(--space-1);">
+                Skala huruf Ramah Lansia memperbesar seluruh antarmuka secara proporsional agar tetap nyaman dibaca tanpa memotong tombol.
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Source Sans 3</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">18px (1.125rem) / 400</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.6 (28.8px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">0em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-base · Body Default</span>
+              <p style="font-size: var(--text-base); font-weight: 400; line-height: 1.6; color: var(--text-body); margin-top: var(--space-1);">
+                Akses jadwal sholat Kemenag &amp; Muhammadiyah (KHGT), kompas kiblat, ruang baca 6 agama, layanan publik, dan chat Live Agent langsung di website.
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Source Sans 3</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">16px (1rem) / 400</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.6 (25.6px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">0em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-sm · UI Control &amp; Card Description</span>
+              <p style="font-size: var(--text-sm); font-weight: 500; line-height: 1.5; color: var(--text-body); margin-top: var(--space-1);">
+                Digunakan pada label tombol, isi kartu layanan, pesan chat Live Agent, dan tab navigasi desktop.
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Font Family</span><span class="sg-type-spec-val">Source Sans 3 / Lexend</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Size / Weight</span><span class="sg-type-spec-val">14px (0.875rem) / 400-600</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Line-Height</span><span class="sg-type-spec-val">1.5 (21px)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Letter-Spacing</span><span class="sg-type-spec-val">0em</span></div>
+            </div>
+          </div>
+
+          <div class="sg-type-row">
+            <div>
+              <span class="token-code">--text-xs · Section Eyebrow, Badge &amp; Tabular Numerals</span>
+              <p class="section-eyebrow" style="margin-top: var(--space-2);">Utilitas Ibadah Harian</p>
+              <p class="tabular-nums" style="font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 700; color: var(--brand-primary); margin-top: var(--space-1);">
+                04:12 · 11:48 · 15:10 · 17:56 · 19:09 · 295.1°
+              </p>
+            </div>
+            <div class="sg-type-specs">
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Eyebrow / Badge</span><span class="sg-type-spec-val">12px (0.75rem) / 600-700</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Eyebrow Tracking</span><span class="sg-type-spec-val">0.04em (Uppercase)</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Numeric Variant</span><span class="sg-type-spec-val">tabular-nums</span></div>
+              <div class="sg-type-spec-item"><span class="sg-type-spec-label">Mono Font</span><span class="sg-type-spec-val">SFMono-Regular (12px)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Spacing, Radii, Elevation & Layout Grid -->
+    <section id="spasi-grid" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03 · Spacing, Radius, Elevation &amp; Grid</span>
+          <h2 class="section-title">Ritme Spasi (4px / 8px), Radius &amp; Breakpoints</h2>
+          <p class="section-lead">
+            Radius dibedakan secara sadar menurut peran elemen agar tombol, kartu, badge, dan modal punya hierarki visual yang jelas.
+          </p>
+        </div>
+
+        <div class="sg-component-grid">
+          <article class="card" style="display: grid; gap: var(--space-3);">
+            <h3 style="font-size: var(--text-lg);">Skala Spasi (--space-*)</h3>
+            <div class="sg-spacing-list">
+              <div class="sg-spacing-row"><span class="token-code">--space-1</span><span class="tabular-nums" style="font-size: var(--text-xs);">4px</span><div class="sg-spacing-bar" style="width: 4px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-2</span><span class="tabular-nums" style="font-size: var(--text-xs);">8px</span><div class="sg-spacing-bar" style="width: 8px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-3</span><span class="tabular-nums" style="font-size: var(--text-xs);">12px</span><div class="sg-spacing-bar" style="width: 12px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-4</span><span class="tabular-nums" style="font-size: var(--text-xs);">16px</span><div class="sg-spacing-bar" style="width: 16px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-5</span><span class="tabular-nums" style="font-size: var(--text-xs);">20px</span><div class="sg-spacing-bar" style="width: 20px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-6</span><span class="tabular-nums" style="font-size: var(--text-xs);">24px</span><div class="sg-spacing-bar" style="width: 24px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-8</span><span class="tabular-nums" style="font-size: var(--text-xs);">32px</span><div class="sg-spacing-bar" style="width: 32px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-10</span><span class="tabular-nums" style="font-size: var(--text-xs);">40px</span><div class="sg-spacing-bar" style="width: 40px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-12</span><span class="tabular-nums" style="font-size: var(--text-xs);">48px</span><div class="sg-spacing-bar" style="width: 48px;"></div></div>
+              <div class="sg-spacing-row"><span class="token-code">--space-16</span><span class="tabular-nums" style="font-size: var(--text-xs);">64px</span><div class="sg-spacing-bar" style="width: 64px;"></div></div>
+            </div>
+          </article>
+
+          <div style="display: grid; gap: var(--space-5); align-content: start;">
+            <article class="card" style="display: grid; gap: var(--space-3);">
+              <h3 style="font-size: var(--text-lg);">Skala Border Radius (--radius-*)</h3>
+              <div class="sg-radius-grid">
+                <div class="sg-radius-card">
+                  <div class="sg-radius-box" style="border-radius: var(--radius-sm);"></div>
+                  <div><strong style="font-size: var(--text-xs); display: block;">Small (6px)</strong><span class="token-code">--radius-sm · Badge</span></div>
+                </div>
+                <div class="sg-radius-card">
+                  <div class="sg-radius-box" style="border-radius: var(--radius-md);"></div>
+                  <div><strong style="font-size: var(--text-xs); display: block;">Medium (8px)</strong><span class="token-code">--radius-md · Button/Input</span></div>
+                </div>
+                <div class="sg-radius-card">
+                  <div class="sg-radius-box" style="border-radius: var(--radius-lg);"></div>
+                  <div><strong style="font-size: var(--text-xs); display: block;">Large (12px)</strong><span class="token-code">--radius-lg · Card</span></div>
+                </div>
+                <div class="sg-radius-card">
+                  <div class="sg-radius-box" style="border-radius: var(--radius-xl);"></div>
+                  <div><strong style="font-size: var(--text-xs); display: block;">XL (16px)</strong><span class="token-code">--radius-xl · Modal/Toast</span></div>
+                </div>
+                <div class="sg-radius-card">
+                  <div class="sg-radius-box" style="border-radius: var(--radius-full);"></div>
+                  <div><strong style="font-size: var(--text-xs); display: block;">Full (9999px)</strong><span class="token-code">--radius-full · FAB/Switch</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" style="display: grid; gap: var(--space-3);">
+              <h3 style="font-size: var(--text-lg);">Elevasi &amp; Bayangan Fungsional</h3>
+              <div class="sg-shadow-grid">
+                <div class="sg-shadow-box" style="box-shadow: var(--shadow-sm);"><strong style="font-size: var(--text-sm);">Shadow SM</strong><span class="token-code">--shadow-sm</span><span style="font-size: var(--text-xs); color: var(--text-muted);">Kartu &amp; tab aktif</span></div>
+                <div class="sg-shadow-box" style="box-shadow: var(--shadow-md);"><strong style="font-size: var(--text-sm);">Shadow MD</strong><span class="token-code">--shadow-md</span><span style="font-size: var(--text-xs); color: var(--text-muted);">Hover kartu &amp; bottom nav</span></div>
+                <div class="sg-shadow-box" style="box-shadow: var(--shadow-lg);"><strong style="font-size: var(--text-sm);">Shadow LG</strong><span class="token-code">--shadow-lg</span><span style="font-size: var(--text-xs); color: var(--text-muted);">Modal, FAB, Chat, &amp; Toast</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <article class="card" style="margin-top: var(--space-5); display: grid; gap: var(--space-3);">
+          <h3 style="font-size: var(--text-lg);">Spesifikasi Grid &amp; Viewport Impor Figma</h3>
+          <div class="sg-table-wrap">
+            <table class="sg-spec-table">
+              <thead>
+                <tr>
+                  <th>Target Viewport</th>
+                  <th>Lebar Layar</th>
+                  <th>Layout Grid &amp; Navigasi</th>
+                  <th>Target Sentuh &amp; Kontainer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mobile (Figma Frame)</strong></td>
+                  <td class="tabular-nums"><code>390px</code> (&lt; 768px)</td>
+                  <td>Kartu 2 kolom (Agama, Video, Layanan, Berita), 3 kolom Pilar Edukasi, Header 58px + Burger Drawer + Bottom Nav 68px.</td>
+                  <td>Minimal 44x44 px · Padding 16px</td>
+                </tr>
+                <tr>
+                  <td><strong>Tablet / Menengah</strong></td>
+                  <td class="tabular-nums"><code>768px - 1239px</code></td>
+                  <td>Grid 2-3 kolom adaptif, navbar otomatis beralih ke mode burger + drawer sebelum menyentuh tombol kanan.</td>
+                  <td>Minimal 44x44 px · Padding 24px</td>
+                </tr>
+                <tr>
+                  <td><strong>Desktop (Figma Frame)</strong></td>
+                  <td class="tabular-nums"><code>1440px</code> (&gt;= 1240px)</td>
+                  <td>Top Navbar penuh 68px + Scroll-Spy indicator, Grid asimetris 12 kolom (7fr / 5fr) pada Sholat, Video, &amp; Kalender.</td>
+                  <td>Max container 1200px · Padding 24px</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Components & States -->
+    <section id="komponen" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 · Core Components &amp; Interactive States</span>
+          <h2 class="section-title">Komponen Utama (Button, Input, Card, Badge, Widget)</h2>
+          <p class="section-lead">
+            Seluruh kontrol interaktif menerapkan target sentuh minimal 44x44 px, cincin fokus keyboard 3px, serta kompatibel dengan Light Mode, Dark Mode, dan Ramah Lansia (18px).
+          </p>
+        </div>
+
+        <div class="sg-component-grid">
+          <!-- Buttons & FAB -->
+          <article class="card" style="display: grid; gap: var(--space-4); align-content: start;">
+            <div>
+              <span class="token-code">Buttons &amp; Floating Action</span>
+              <h3 style="font-size: var(--text-lg); margin-top: var(--space-1);">Tombol Utama, Tutup Merah &amp; Live Agent FAB</h3>
+            </div>
+
+            <div class="sg-demo-row">
+              <button type="button" class="btn btn-primary">Button Primary</button>
+              <button type="button" class="btn btn-secondary">Button Secondary</button>
+              <button type="button" class="btn btn-ghost">Button Ghost</button>
+              <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            </div>
+
+            <div class="sg-demo-row">
+              <button type="button" class="btn btn-close-red">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+                <span>Tutup (Pinned Red)</span>
+              </button>
+
+              <button type="button" class="btn btn-secondary btn-icon" aria-label="Contoh tombol ikon pengaturan">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </button>
+
+              <button type="button" class="live-agent-fab sg-static-fab" aria-label="Pratinjau tombol mengambang Live Agent">
+                <span class="live-agent-fab-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    <path d="M8 10h8"/>
+                    <path d="M8 14h5"/>
+                  </svg>
+                  <span class="live-agent-dot"></span>
+                </span>
+                <span class="live-agent-fab-text">
+                  <span class="live-agent-fab-title">Live Agent</span>
+                  <span class="live-agent-fab-sub">Chat Online</span>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Inputs & Controls -->
+          <article class="card" style="display: grid; gap: var(--space-4); align-content: start;">
+            <div>
+              <span class="token-code">Inputs, Select &amp; Selection Controls</span>
+              <h3 style="font-size: var(--text-lg); margin-top: var(--space-1);">Input Pencarian, Dropdown, Switch &amp; Tabs</h3>
+            </div>
+
+            <div class="search-bar-box">
+              <svg class="search-bar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <label for="sg-search-demo" class="sr-only">Contoh Global Search Bar</label>
+              <input id="sg-search-demo" type="search" class="search-input" placeholder="Cari layanan: sertifikat halal, nikah, estimasi haji…" value="Sertifikasi Halal">
+            </div>
+
+            <div class="sg-component-grid" style="gap: var(--space-3);">
+              <div class="form-field">
+                <label class="form-label" for="sg-input-demo">Input Formulir</label>
+                <input id="sg-input-demo" type="text" class="form-input" placeholder="Contoh: 1300482910">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sg-select-demo">Dropdown Select (Chevron 40px)</label>
+                <select id="sg-select-demo" class="form-input">
+                  <option value="jakarta" selected>DKI Jakarta (WIB)</option>
+                  <option value="denpasar">Denpasar (WITA)</option>
+                  <option value="jayapura">Jayapura (WIT)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sg-demo-row">
+              <div class="segmented-control" role="group" aria-label="Contoh Segmented Control">
+                <button type="button" class="segmented-btn sg-demo-seg" aria-pressed="true">Kemenag RI</button>
+                <button type="button" class="segmented-btn sg-demo-seg" aria-pressed="false">Muhammadiyah (KHGT)</button>
+              </div>
+
+              <div class="sg-demo-row" style="gap: var(--space-2);">
+                <button type="button" class="switch-btn sg-demo-switch" role="switch" aria-checked="true" aria-label="Switch aktif"></button>
+                <span style="font-size: var(--text-xs); color: var(--text-muted);">Aktif</span>
+                <button type="button" class="switch-btn sg-demo-switch" role="switch" aria-checked="false" aria-label="Switch nonaktif"></button>
+                <span style="font-size: var(--text-xs); color: var(--text-muted);">Nonaktif</span>
+              </div>
+            </div>
+
+            <div class="sg-demo-row">
+              <button type="button" class="tab-btn" aria-selected="true">Tab Terpilih</button>
+              <button type="button" class="tab-btn" aria-selected="false">Tab Standar</button>
+              <button type="button" class="workspace-tab-btn" aria-pressed="true">Filter Chip Aktif</button>
+              <button type="button" class="workspace-tab-btn" aria-pressed="false">Filter Chip</button>
+            </div>
+          </article>
+
+          <!-- Badges & Feedback -->
+          <article class="card" style="display: grid; gap: var(--space-4); align-content: start;">
+            <div>
+              <span class="token-code">Badges, Status Banners &amp; Legends</span>
+              <h3 style="font-size: var(--text-lg); margin-top: var(--space-1);">Badge, Status Simulasi &amp; Penanda Kalender</h3>
+            </div>
+
+            <div class="sg-demo-row">
+              <span class="badge">Layanan Publik (6px)</span>
+              <span class="badge badge-warm">Pegawai ASN / Berikutnya</span>
+              <span class="badge badge-danger">Tanggal Merah · Libur Nasional</span>
+              <button type="button" class="quick-tag-btn">Quick Tag</button>
+            </div>
+
+            <div class="calendar-legend" style="margin-top: 0;">
+              <span class="legend-item"><span class="cal-dot-red"></span> Tanggal Merah</span>
+              <span class="legend-item"><span class="cal-dot-religious"></span> Hari Besar Keagamaan</span>
+              <span class="legend-item"><span class="cal-dot-general"></span> Hari Besar Umum</span>
+            </div>
+
+            <div class="status-banner" style="margin-top: 0;">
+              Status Standar: Lokasi terdeteksi di DKI Jakarta (WIB). Jadwal sholat dan arah kiblat diperbarui.
+            </div>
+            <div class="status-banner is-warn" style="margin-top: 0;">
+              Status Peringatan: Nomor porsi harus terdiri dari 10 digit angka.
+            </div>
+            <div class="sim-notice">
+              Simulasi UI/UX: Data akun dan tiket pengajuan tersimpan lokal di browser tanpa koneksi database.
+            </div>
+          </article>
+
+          <!-- Cards & Data Tiles -->
+          <article class="card" style="display: grid; gap: var(--space-4); align-content: start;">
+            <div>
+              <span class="token-code">Data Tiles, Calendar Cells &amp; Reminder Bar</span>
+              <h3 style="font-size: var(--text-lg); margin-top: var(--space-1);">Kartu Waktu Sholat, Bilah Adzan &amp; Kotak Kalender</h3>
+            </div>
+
+            <div class="prayer-times-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+              <div class="prayer-tile">
+                <span class="prayer-tile-label">Subuh</span>
+                <span class="prayer-tile-time tabular-nums">04:14</span>
+              </div>
+              <div class="prayer-tile is-next">
+                <span class="prayer-tile-label">Dzuhur</span>
+                <span class="prayer-tile-time tabular-nums">11:51</span>
+              </div>
+              <div class="prayer-tile">
+                <span class="prayer-tile-label">Ashar</span>
+                <span class="prayer-tile-time tabular-nums">15:14</span>
+              </div>
+              <div class="prayer-tile">
+                <span class="prayer-tile-label">Maghrib</span>
+                <span class="prayer-tile-time tabular-nums">18:02</span>
+              </div>
+            </div>
+
+            <div class="prayer-reminder-bar" style="margin-top: 0;">
+              <div style="display: inline-flex; align-items: center; gap: var(--space-2);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--brand-primary);">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span><strong>Pengingat Adzan Aktif</strong> · Nada aktif</span>
+              </div>
+              <div style="display: inline-flex; gap: var(--space-2);">
+                <span class="btn btn-secondary" style="min-height: 36px; padding: var(--space-1) var(--space-3); font-size: var(--text-xs);">Uji Notifikasi</span>
+                <span class="btn btn-ghost" style="min-height: 36px; padding: var(--space-1) var(--space-2); font-size: var(--text-xs);">Atur</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2);">
+              <div class="cal-day-cell">
+                <span class="cal-day-top"><span class="cal-day-num tabular-nums">14</span></span>
+                <span style="font-size: 10px; color: var(--text-muted);">Normal</span>
+              </div>
+              <div class="cal-day-cell is-red-date">
+                <span class="cal-day-top"><span class="cal-day-num tabular-nums">25</span><span class="cal-day-dots"><span class="cal-dot-red"></span></span></span>
+                <span class="cal-day-tag is-red" style="display: block;">Natal</span>
+              </div>
+              <div class="cal-day-cell is-today">
+                <span class="cal-day-top"><span class="cal-day-num tabular-nums">2</span></span>
+                <span style="font-size: 10px; color: var(--text-muted);">Hari Ini</span>
+              </div>
+              <div class="cal-day-cell is-selected">
+                <span class="cal-day-top"><span class="cal-day-num tabular-nums">18</span><span class="cal-day-dots"><span class="cal-dot-religious"></span></span></span>
+                <span class="cal-day-tag" style="display: block;">Dipilih</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Domain Cards Showcase -->
+          <article class="card religion-card" aria-label="Contoh Kartu Agama">
+            <div style="display: grid; gap: var(--space-3);">
+              <span class="token-code">Card Pattern · Kanal 6 Agama</span>
+              <div class="religion-head">
+                <span class="religion-icon-wrap" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a8.5 8.5 0 1 0 8.5 11.4A6.8 6.8 0 1 1 12 3z"/>
+                    <polygon points="17.5 5 18.4 7.1 20.6 7.3 18.9 8.8 19.4 11 17.5 9.8 15.6 11 16.1 8.8 14.4 7.3 16.6 7.1 17.5 5"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="religion-name">Islam</h3>
+                  <p class="religion-tagline">Al-Qur’an, Masjid &amp; KUA, Doa, Khutbah &amp; Layanan Umat</p>
+                </div>
+              </div>
+              <p class="religion-summary">
+                <strong>Isi fitur:</strong> Bacaan Al-Qur’an digital, pilihan doa harian &amp; manasik, direktori masjid/KUA + Google Maps, serta layanan terkait.
+              </p>
+              <div class="religion-tags">
+                <span class="badge">Al-Qur’an NU Online</span>
+                <span class="badge">8+ Masjid &amp; Maps</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary">Buka Fitur Islam</button>
+          </article>
+
+          <article class="card service-card" aria-label="Contoh Kartu Layanan">
+            <div class="service-card-top">
+              <span class="token-code">Card Pattern · Layanan Pusaka</span>
+              <div><span class="badge">Bantuan Langsung</span></div>
+              <h3 class="service-title">Live Agent Pusaka (Chat Langsung di Web)</h3>
+              <p class="service-desc">
+                Tanya jawab langsung dengan petugas layanan informasi Kemenag langsung di halaman web Pusaka tanpa berpindah aplikasi.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary">Buka Chat Live Agent</button>
+          </article>
+
+          <!-- Static Chat Panel Showcase for Figma -->
+          <div style="display: grid; gap: var(--space-2);">
+            <span class="token-code">Widget Pattern · Jendela Chat Live Agent In-App</span>
+            <div class="sg-static-chat">
+              <div class="live-agent-header">
+                <div class="live-agent-identity">
+                  <span class="live-agent-fab-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                      <path d="M8 10h8"/>
+                      <path d="M8 14h5"/>
+                    </svg>
+                    <span class="live-agent-dot"></span>
+                  </span>
+                  <div>
+                    <strong style="display: block; font-family: var(--font-heading); font-size: var(--text-base); color: var(--text-primary); line-height: 1.2;">Live Agent Pusaka</strong>
+                    <span class="live-agent-sub">Petugas Layanan Kemenag · Online di Web</span>
+                  </div>
+                </div>
+                <div class="live-agent-header-actions">
+                  <span class="btn btn-close-red" style="min-height: 40px;">Tutup</span>
+                </div>
+              </div>
+              <div class="chat-messages" style="min-height: 220px;">
+                <div class="chat-msg is-agent">
+                  <span>Halo! Selamat datang di Live Agent Pusaka Kemenag. Anda dapat berkonsultasi langsung di halaman web ini tanpa perlu berpindah ke WhatsApp.</span>
+                  <span class="chat-msg-meta">Petugas Pusaka · 16:10</span>
+                </div>
+                <div class="chat-msg is-user">
+                  <span>Cek estimasi porsi haji</span>
+                  <span class="chat-msg-meta">Anda · 16:11</span>
+                </div>
+                <div class="chat-msg is-agent">
+                  <span>Untuk memantau perkiraan tahun berangkat haji, Anda bisa memasukkan 10 digit nomor porsi di ruang kerja Cek Estimasi Haji.</span>
+                  <div class="chat-msg-actions">
+                    <span class="btn btn-secondary" style="min-height: 36px; padding: var(--space-1) var(--space-3); font-size: var(--text-xs);">Buka Cek Porsi Haji</span>
+                  </div>
+                  <span class="chat-msg-meta">Petugas Pusaka · 16:11</span>
+                </div>
+              </div>
+              <div class="chat-quick-chips">
+                <span class="chat-chip-btn">Cek estimasi porsi haji</span>
+                <span class="chat-chip-btn">Daftar halal gratis</span>
+                <span class="chat-chip-btn">Pengingat adzan</span>
+              </div>
+              <div class="chat-composer">
+                <input type="text" class="form-input chat-input" value="" placeholder="Tulis pertanyaan Anda di sini…" aria-label="Contoh kolom tulis pesan Live Agent">
+                <span class="btn btn-primary chat-send-btn">Kirim</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Static Adzan Notification Toast & Empty State Showcase -->
+          <div style="display: grid; gap: var(--space-4); align-content: start;">
+            <div style="display: grid; gap: var(--space-2);">
+              <span class="token-code">Notification Pattern · Toast Pengingat Adzan</span>
+              <div class="adzan-toast sg-static-toast">
+                <div class="adzan-toast-head">
+                  <div style="display: grid; gap: 4px;">
+                    <span class="badge badge-warm" style="justify-self: start;">Simulasi Pengingat Adzan</span>
+                    <strong style="font-family: var(--font-heading); font-size: var(--text-base); color: var(--text-primary);">
+                      Waktu Sholat Dzuhur (11:51 WIB)
+                    </strong>
+                  </div>
+                  <span class="btn btn-close-red">Tutup</span>
+                </div>
+                <p style="font-size: var(--text-sm); color: var(--text-body);">
+                  Lokasi: <strong>DKI Jakarta</strong> · Standar Kemenag RI.
+                </p>
+                <p style="font-size: var(--text-xs); color: var(--text-muted);">Nada penanda lembut diputar.</p>
+                <div class="adzan-toast-actions">
+                  <span class="btn btn-secondary">Putar Ulang Nada</span>
+                  <span class="btn btn-primary">Atur Pengingat</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="empty-state-box">
+              <span class="token-code">Empty State Pattern</span>
+              <h3 style="font-size: var(--text-base);">Layanan tidak ditemukan di kategori ini</h3>
+              <p style="font-size: var(--text-xs); color: var(--text-muted); max-width: 40ch;">
+                Menjelaskan penyebab hasil kosong dan langsung memberi tombol pemulihan filter.
+              </p>
+              <button type="button" class="btn btn-primary">Tampilkan Semua Layanan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Brand Identity & Skyline -->
+    <section id="identitas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">05 · Brand Mark &amp; Visual Identity</span>
+          <h2 class="section-title">Logo Tetes Air Pusaka &amp; Siluet 6 Rumah Ibadah</h2>
+          <p class="section-lead">
+            Logo Pusaka diposisikan utuh di dalam wadah 42x42 px (<code>object-fit: contain</code>), didampingi siluet vektor 6 rumah ibadah Indonesia yang adaptif Light &amp; Dark Mode.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);">
+          <div class="brand-link">
+            <span class="brand-mark">
+              <img src="../icon_pusaka.png" alt="Logo Resmi Pusaka Kemenag" class="brand-logo-img" width="20" height="32">
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">PUSAKA</span>
+              <span class="brand-subtitle">Kementerian Agama RI</span>
+            </span>
+          </div>
+          <div class="sg-demo-row">
+            <span class="badge">Container 42x42px · Padding 5px</span>
+            <span class="badge">Teal #42D7BE &amp; Indigo #6470E7</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden; background-color: var(--surface-hero);">
+          <div style="padding: var(--space-4) var(--space-5) var(--space-2);">
+            <span class="badge">Token: --skyline-back · --skyline-front · --skyline-dove</span>
+          </div>
+          <div class="hero-skyline-wrap" aria-hidden="true">
+            <svg class="hero-skyline-svg" viewBox="0 0 1200 175" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+              <g fill="var(--skyline-back)">
+                <path d="M18 175 V125 H36 L26 112 H44 L31 99 H52 L37 86 H59 L64 70 L69 86 H91 L76 99 H97 L84 112 H102 L92 125 H110 V175 Z"/>
+                <path d="M366 175 V94 H373 V74 L378 60 L383 74 V94 H390 V175 Z"/>
+                <path d="M585 175 V124 C585 104 615 104 615 124 V175 Z"/>
+                <rect x="598" y="96" width="4" height="14"/>
+                <path d="M1110 175 V116 L1140 62 L1170 116 V175 Z"/>
+                <rect x="1138" y="45" width="4" height="20"/>
+                <rect x="1132" y="51" width="16" height="4"/>
+              </g>
+              <g fill="var(--skyline-front)">
+                <path d="M112 175 V132 H126 L116 120 H140 L125 106 H151 L133 91 H161 L142 75 H168 L153 59 H176 L181 36 L186 59 H209 L194 75 H220 L201 91 H229 L211 106 H237 L222 120 H246 L236 132 H250 V175 Z"/>
+                <path d="M254 175 V128 H266 C254 125 247 117 244 109 C257 114 271 113 282 104 H272 C264 100 258 94 256 87 C269 92 284 90 296 79 C304 71 312 61 316 49 L320 38 L324 49 C328 61 336 71 344 79 C356 90 371 92 384 87 C382 94 376 100 368 104 H358 C369 113 383 114 396 109 C393 117 386 125 374 128 H386 V175 Z"/>
+                <circle cx="320" cy="34" r="5"/>
+                <path d="M402 175 V110 C402 74 446 50 492 36 C538 50 582 74 582 110 V175 Z"/>
+                <rect x="490" y="16" width="4" height="22"/>
+                <circle cx="492" cy="14" r="4"/>
+                <path d="M392 175 V82 H404 V62 L409 44 L414 62 V82 H424 V175 Z"/>
+                <path d="M622 175 V146 H638 V130 H652 C652 103 674 84 702 84 C730 84 752 103 752 130 H766 V146 H782 V175 Z"/>
+                <rect x="687" y="68" width="30" height="18" rx="2"/>
+                <path d="M694 68 L698 30 H706 L710 68 Z"/>
+                <path d="M792 175 V118 L822 118 V76 L844 38 L866 76 V118 H896 V175 Z"/>
+                <rect x="842" y="18" width="4" height="24"/>
+                <rect x="835" y="25" width="18" height="4"/>
+                <path d="M894 175 V130 L968 88 L1042 130 V175 Z"/>
+                <path d="M956 100 V68 L968 48 L980 68 V100 Z"/>
+                <rect x="966" y="30" width="4" height="22"/>
+                <rect x="959" y="37" width="18" height="4"/>
+                <path d="M1046 175 V106 L1072 52 L1098 106 V175 Z"/>
+                <rect x="1070" y="34" width="4" height="22"/>
+                <rect x="1063" y="40" width="18" height="4"/>
+              </g>
+              <g fill="var(--skyline-dove)">
+                <path d="M565 32 C572 24 581 23 589 27 C585 31 580 34 574 35 C580 37 586 40 590 44 C581 42 573 39 565 34 C560 36 555 36 551 34 C556 32 561 31 565 32 Z"/>
+                <path d="M604 19 C609 13 616 12 622 15 C619 18 615 20 610 21 C615 23 619 25 622 28 C615 27 609 24 604 20 C600 22 596 22 593 20 C597 18 601 18 604 19 Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Figma Export & Capture Guide -->
+    <section id="ekspor-figma" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">06 · Figma Import Checklist</span>
+          <h2 class="section-title">Panduan Ekspor ke Figma (Akun Gratis)</h2>
+        </div>
+
+        <div class="sg-component-grid">
+          <article class="card" style="display: grid; gap: var(--space-3); align-content: start;">
+            <span class="badge" style="justify-self: start;">1. Tokens Studio for Figma</span>
+            <h3 style="font-size: var(--text-lg);">Impor Token ke Local Styles</h3>
+            <ul class="pillar-list">
+              <li>Buka plugin <strong>Tokens Studio for Figma</strong> di file Figma Anda.</li>
+              <li>Muat berkas <code>tokens/tokens-studio.json</code> (atau klik tombol Unduh di atas).</li>
+              <li>Aktifkan tema <strong>Light Mode</strong> atau <strong>Dark Mode</strong>, lalu klik <strong>Styles &gt; Export styles to Figma</strong> agar Color Styles, Text Styles, dan Effect Styles otomatis terbuat.</li>
+            </ul>
+            <div>
+              <a href="../tokens/tokens-studio.json" download="pusaka-tokens-studio.json" class="btn btn-primary">Unduh tokens-studio.json</a>
+            </div>
+          </article>
+
+          <article class="card" style="display: grid; gap: var(--space-3); align-content: start;">
+            <span class="badge" style="justify-self: start;">2. html.to.design</span>
+            <h3 style="font-size: var(--text-lg);">Capture Frame 1440px &amp; 390px</h3>
+            <ul class="pillar-list">
+              <li>Jalankan server lokal di port <code>8080</code> dan buka <code>/style-guide/</code> serta <code>/index.html</code> di Google Chrome.</li>
+              <li>Tips: Tambahkan <code>?capture=1</code> (contoh: <code>/index.html?capture=1</code>) atau <code>?theme=dark&amp;capture=1</code> agar animasi diam saat di-capture.</li>
+              <li>Klik ekstensi Chrome <strong>html.to.design</strong>, pilih ukuran <strong>1440px</strong> (Desktop) dan <strong>390px</strong> (Mobile), lalu impor ke Figma menjadi editable layers.</li>
+            </ul>
+            <div class="sg-demo-row">
+              <a href="../index.html?capture=1" class="btn btn-secondary">Buka Portal (?capture=1)</a>
+              <a href="?capture=1" class="btn btn-secondary">Muat Ulang (?capture=1)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+        <span>Pusaka Kemenag Style Guide v2.1 · Tokens Studio JSON &amp; html.to.design Ready</span>
+        <a href="../index.html">Kembali ke Portal Utama</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sg-mobile-drawer" class="drawer-backdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="sg-drawer-title">
+      <div class="modal-header">
+        <h2 id="sg-drawer-title" style="font-size: var(--text-lg);">Menu Style Guide</h2>
+        <button type="button" id="sg-drawer-close-btn" class="btn btn-close-red" aria-label="Tutup menu navigasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <nav class="drawer-nav" aria-label="Menu navigasi seluler Style Guide">
+          <a href="#warna" class="nav-link sg-drawer-link">01 · Warna &amp; Hex</a>
+          <a href="#tipografi" class="nav-link sg-drawer-link">02 · Tipografi</a>
+          <a href="#spasi-grid" class="nav-link sg-drawer-link">03 · Spasi &amp; Grid</a>
+          <a href="#komponen" class="nav-link sg-drawer-link">04 · Komponen Utama</a>
+          <a href="#identitas" class="nav-link sg-drawer-link">05 · Identitas Visual</a>
+          <a href="#ekspor-figma" class="nav-link sg-drawer-link">06 · Ekspor Figma</a>
+        </nav>
+        <div style="margin-top: auto; display: grid; gap: var(--space-2);">
+          <a href="../tokens/tokens-studio.json" download="pusaka-tokens-studio.json" class="btn btn-secondary">Unduh Tokens Studio JSON</a>
+          <a href="../index.html" class="btn btn-primary">Kembali ke Portal Utama</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('sg-theme-toggle');
+      var themeLabel = document.getElementById('sg-theme-label');
+      var sun = document.getElementById('sg-icon-sun');
+      var moon = document.getElementById('sg-icon-moon');
+
+      function syncTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('pusaka-theme', theme);
+        var isDark = theme === 'dark';
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', String(isDark));
+          themeBtn.setAttribute('aria-label', isDark ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Gelap');
+        }
+        if (themeLabel) themeLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+        if (sun) sun.toggleAttribute('hidden', isDark);
+        if (moon) moon.toggleAttribute('hidden', !isDark);
+      }
+      syncTheme(document.documentElement.getAttribute('data-theme') || 'light');
+
+      themeBtn?.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        syncTheme(next);
+      });
+
+      var fontBtn = document.getElementById('sg-font-toggle');
+      var fontLabel = document.getElementById('sg-font-label');
+
+      function syncFont(scale) {
+        document.documentElement.setAttribute('data-font-scale', scale);
+        localStorage.setItem('pusaka-font-scale', scale);
+        var isLarge = scale === 'large';
+        if (fontBtn) fontBtn.setAttribute('aria-pressed', String(isLarge));
+        if (fontLabel) fontLabel.textContent = isLarge ? '18px Lansia' : '16px';
+      }
+      syncFont(document.documentElement.getAttribute('data-font-scale') || 'standard');
+
+      fontBtn?.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-font-scale') === 'large' ? 'standard' : 'large';
+        syncFont(next);
+        window.requestAnimationFrame(updateCompactMode);
+      });
+
+      /* Interactive Switch & Segmented Demo */
+      document.querySelectorAll('.sg-demo-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', String(!checked));
+        });
+      });
+
+      document.querySelectorAll('.sg-demo-seg').forEach(function (seg) {
+        seg.addEventListener('click', function () {
+          document.querySelectorAll('.sg-demo-seg').forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === seg));
+          });
+        });
+      });
+
+      /* Scroll-Spy & Overflow-Proof Compact Header */
+      var header = document.querySelector('.site-header');
+      var headerInner = document.querySelector('.header-inner');
+      var brand = document.querySelector('.brand-link');
+      var desktopNav = document.querySelector('.desktop-nav');
+      var actions = document.querySelector('.header-actions');
+      var indicator = document.getElementById('sg-nav-indicator');
+      var sectionIds = ['warna', 'tipografi', 'spasi-grid', 'komponen', 'identitas', 'ekspor-figma'];
+      var activeSection = 'warna';
+
+      function moveIndicatorTo(linkEl) {
+        if (!indicator || !desktopNav) return;
+        if (!linkEl || window.getComputedStyle(desktopNav).display === 'none') {
+          indicator.classList.remove('is-visible');
+          return;
+        }
+        var navRect = desktopNav.getBoundingClientRect();
+        var linkRect = linkEl.getBoundingClientRect();
+        if (linkRect.width <= 0) {
+          indicator.classList.remove('is-visible');
+          return;
+        }
+        indicator.style.setProperty('--ind-x', (linkRect.left - navRect.left) + 'px');
+        indicator.style.setProperty('--ind-w', linkRect.width + 'px');
+        indicator.classList.add('is-visible');
+      }
+
+      function setActiveSection(id) {
+        activeSection = id;
+        var activeLink = null;
+        document.querySelectorAll('[data-sg-section]').forEach(function (link) {
+          var match = link.getAttribute('data-sg-section') === id;
+          if (match) {
+            link.setAttribute('aria-current', 'page');
+            activeLink = link;
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        document.querySelectorAll('.sg-drawer-link').forEach(function (link) {
+          if (link.getAttribute('href') === '#' + id) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        moveIndicatorTo(activeLink);
+      }
+
+      function updateCompactMode() {
+        if (!header || !headerInner || !brand || !desktopNav || !actions) return;
+        if (window.innerWidth < 1240) {
+          header.classList.add('is-compact-nav');
+          moveIndicatorTo(null);
+          return;
+        }
+        header.classList.remove('is-compact-nav');
+        var needed = brand.offsetWidth + desktopNav.scrollWidth + actions.offsetWidth + 32;
+        if (needed > headerInner.clientWidth) {
+          header.classList.add('is-compact-nav');
+          moveIndicatorTo(null);
+        } else {
+          setActiveSection(activeSection);
+        }
+      }
+
+      function computeSection() {
+        var headerH = header ? header.offsetHeight : 68;
+        var trigger = headerH + Math.min(200, window.innerHeight * 0.25);
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+          return sectionIds[sectionIds.length - 1];
+        }
+        var current = sectionIds[0];
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= trigger) {
+            current = id;
+          }
+        });
+        return current;
+      }
+
+      window.addEventListener('scroll', function () {
+        var next = computeSection();
+        if (next !== activeSection) setActiveSection(next);
+      }, { passive: true });
+      window.addEventListener('resize', updateCompactMode, { passive: true });
+      document.fonts && document.fonts.ready && document.fonts.ready.then(updateCompactMode);
+
+      /* Mobile Drawer */
+      var drawer = document.getElementById('sg-mobile-drawer');
+      var menuBtn = document.getElementById('sg-mobile-menu-btn');
+      var closeBtn = document.getElementById('sg-drawer-close-btn');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.hidden = false;
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        closeBtn && closeBtn.focus();
+      }
+      function closeDrawer() {
+        if (!drawer || drawer.hidden) return;
+        drawer.hidden = true;
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        menuBtn && menuBtn.focus();
+      }
+
+      menuBtn?.addEventListener('click', openDrawer);
+      closeBtn?.addEventListener('click', closeDrawer);
+      drawer?.addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) closeDrawer();
+      });
+      document.querySelectorAll('.sg-drawer-link').forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      setActiveSection(computeSection());
+      updateCompactMode();
+    })();
+  </script>
+</body>
+</html>

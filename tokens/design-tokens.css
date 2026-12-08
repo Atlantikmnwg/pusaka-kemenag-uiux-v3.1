@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Pusaka Kemenag Design System - Three-Layer Design Tokens (Pusaka Teal)
+   Layer 1: Primitive | Layer 2: Semantic (Light & Dark) | Layer 3: Component
+   ========================================================================== */
+
+:root {
+  /* --- Layer 1: Primitive Colors --- */
+  --p-teal-50: #E9F8F5;
+  --p-teal-100: #C8ECE5;
+  --p-teal-200: #99E2D4;
+  --p-teal-300: #66DEC9;
+  --p-teal-400: #42D7BE;
+  --p-teal-500: #28BBA3;
+  --p-teal-700: #0C6F62;
+  --p-teal-800: #08584E;
+  --p-teal-950: #042B27;
+
+  --p-indigo-500: #6470E7;
+  --p-indigo-700: #434EC7;
+
+  --p-slate-50: #F6FAF9;
+  --p-slate-100: #ECF4F2;
+  --p-slate-200: #E2E8F0;
+  --p-slate-300: #CBD5E1;
+  --p-slate-400: #94A3B8;
+  --p-slate-500: #64748B;
+  --p-slate-600: #475569;
+  --p-slate-700: #334155;
+  --p-slate-900: #0F172A;
+
+  --p-deep-950: #0B1316;
+  --p-deep-900: #0E2125;
+  --p-deep-850: #132026;
+  --p-deep-800: #1A2B32;
+  --p-deep-700: #243840;
+
+  --p-amber-100: #FEF3C7;
+  --p-amber-400: #FBBF24;
+  --p-amber-800: #92400E;
+  --p-amber-950: #2D2209;
+
+  --p-red-50: #FEF2F2;
+  --p-red-100: #FEE2E2;
+  --p-red-200: #FECACA;
+  --p-red-300: #FCA5A5;
+  --p-red-400: #F87171;
+  --p-red-600: #DC2626;
+  --p-red-700: #B91C1C;
+  --p-red-800: #991B1B;
+  --p-red-950: #3B1214;
+
+  --p-emerald-400: #34D399;
+  --p-emerald-500: #10B981;
+
+  --p-white: #FFFFFF;
+
+  /* --- Layer 1: Typography --- */
+  --font-heading: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* --- Layer 1: Spacing (4px / 8px Rhythm) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* --- Layer 1: Radii (Deliberate variation per element role) --- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* --- Layer 1: Motion --- */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Layer 2: Semantic Tokens (Light Mode Default) --- */
+  --surface-page: var(--p-slate-50);
+  --surface-card: var(--p-white);
+  --surface-subtle: var(--p-slate-100);
+  --surface-hero: var(--p-teal-50);
+  --surface-header: rgba(246, 250, 249, 0.94);
+  --surface-scrim: rgba(15, 23, 42, 0.56);
+
+  --text-primary: var(--p-slate-900);
+  --text-body: var(--p-slate-700);
+  --text-muted: var(--p-slate-600);
+
+  --brand-primary: var(--p-teal-700);
+  --brand-primary-hover: var(--p-teal-800);
+  --brand-on-primary: var(--p-white);
+  --brand-secondary: var(--p-slate-900);
+  --brand-soft-bg: var(--p-teal-50);
+  --brand-logo-teal: var(--p-teal-400);
+  --brand-logo-indigo: var(--p-indigo-500);
+
+  --accent-warm-bg: var(--p-amber-100);
+  --accent-warm-text: var(--p-amber-800);
+  --status-danger-bg: var(--p-red-100);
+  --status-danger-text: var(--p-red-700);
+  --btn-danger-bg: var(--p-red-700);
+  --btn-danger-hover: var(--p-red-800);
+  --btn-danger-text: var(--p-white);
+  --calendar-red-bg: var(--p-red-50);
+  --calendar-red-border: var(--p-red-200);
+  --calendar-red-text: var(--p-red-700);
+
+  --border-subtle: var(--p-teal-100);
+  --border-strong: var(--p-slate-500);
+  --focus-ring: var(--p-teal-700);
+  --nav-indicator-bg: var(--p-teal-50);
+  --nav-indicator-border: var(--p-teal-200);
+  --status-online: var(--p-emerald-500);
+  --fab-ring: rgba(12, 111, 98, 0.24);
+  --fab-highlight-border: var(--p-teal-300);
+
+  /* Panoramic 6-house-of-worship SVG skyline */
+  --skyline-back: #C3E3DD;
+  --skyline-front: #9FD4CA;
+  --skyline-dove: #28BBA3;
+
+  /* Custom Select Chevron SVG */
+  --select-chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+  /* Shadows (minimal, functional only) */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+
+  /* --- Layer 3: Component Tokens --- */
+  --btn-radius: var(--radius-md);
+  --btn-min-height: 44px;
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-6);
+  --input-radius: var(--radius-md);
+  --input-min-height: 44px;
+  --badge-radius: var(--radius-sm);
+  --modal-radius: var(--radius-xl);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --container-max: 1200px;
+  --header-height-desktop: 68px;
+  --header-height-mobile: 58px;
+  --bottom-nav-height: 68px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* --- Layer 2: Semantic Tokens (Dark Mode) --- */
+  --surface-page: var(--p-deep-950);
+  --surface-card: var(--p-deep-850);
+  --surface-subtle: var(--p-deep-800);
+  --surface-hero: var(--p-deep-900);
+  --surface-header: rgba(11, 19, 22, 0.94);
+  --surface-scrim: rgba(2, 8, 12, 0.72);
+
+  --text-primary: #F1F5F9;
+  --text-body: var(--p-slate-300);
+  --text-muted: var(--p-slate-400);
+
+  --brand-primary: var(--p-teal-400);
+  --brand-primary-hover: var(--p-teal-500);
+  --brand-on-primary: var(--p-teal-950);
+  --brand-secondary: var(--p-slate-200);
+  --brand-soft-bg: var(--p-deep-800);
+  --brand-logo-teal: var(--p-teal-400);
+  --brand-logo-indigo: var(--p-indigo-500);
+
+  --accent-warm-bg: var(--p-amber-950);
+  --accent-warm-text: var(--p-amber-400);
+  --status-danger-bg: var(--p-red-950);
+  --status-danger-text: var(--p-red-300);
+  --btn-danger-bg: var(--p-red-600);
+  --btn-danger-hover: var(--p-red-700);
+  --btn-danger-text: var(--p-white);
+  --calendar-red-bg: var(--p-red-950);
+  --calendar-red-border: var(--p-red-700);
+  --calendar-red-text: var(--p-red-300);
+
+  --border-subtle: var(--p-deep-700);
+  --border-strong: var(--p-slate-500);
+  --focus-ring: var(--p-teal-400);
+  --nav-indicator-bg: var(--p-deep-800);
+  --nav-indicator-border: var(--p-deep-700);
+  --status-online: var(--p-emerald-400);
+  --fab-ring: rgba(66, 215, 190, 0.28);
+  --fab-highlight-border: var(--p-teal-200);
+
+  --skyline-back: #143238;
+  --skyline-front: #1C454D;
+  --skyline-dove: var(--p-teal-400);
+
+  --select-chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.48);
+
+  color-scheme: dark;
+}
+
+/* Ramah Lansia / Large Typography Scale */
+[data-font-scale="large"] {
+  font-size: 18px;
+}
+
+[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
